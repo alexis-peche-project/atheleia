@@ -500,9 +500,14 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .bandeau-contact .pilule-clair span,.bandeau-contact .pilule-clair i{background:#fff;color:var(--nuit)}
 .bandeau-contact:hover .pilule-clair i{transform:translateX(5px)}
 .confiance{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.confiance li{background:#fff;border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--or)}
-.confiance b{font-family:var(--titre);font-weight:700;font-size:clamp(20px,1.7vw,26px);line-height:1.15}
-.confiance span{color:var(--gris);font-size:15px}
+.confiance li{background:#fff;border-radius:22px;padding:18px 20px;display:flex;align-items:center;gap:16px}
+.confiance-logo{flex:none;width:72px;height:72px;border-radius:16px;background:var(--fond);position:relative;display:grid;place-items:center;overflow:hidden}
+.confiance-logo img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+.confiance-logo img.en-photo{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.confiance-logo .avatar-ini{width:56px;height:56px;font-size:20px}
+.confiance-txt{display:flex;flex-direction:column;gap:3px}
+.confiance b{font-family:var(--titre);font-weight:700;font-size:clamp(19px,1.5vw,24px);line-height:1.15}
+.confiance-txt span{color:var(--gris);font-size:15px}
 .equipe{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .equipe li>a,.equipe li>div{display:flex;align-items:center;gap:18px;background:#fff;border-radius:24px;padding:22px 24px;transition:background .3s}
 .equipe li>a:hover{background:var(--or)}

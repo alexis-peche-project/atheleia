@@ -37,7 +37,10 @@
   <h2 class="titre-large">{{ c.confiance.titre | t }}</h2>
   <ul class="confiance">
     {% for x in c.confiance.liste %}
-    <li><b>{{ x.nom }}</b><span>{{ x.sport }}</span></li>
+    <li>
+      <span class="confiance-logo">{% if x.logo %}{{ img(x.logo, x.nom, "" if "logo-" in x.logo else "en-photo") }}{% else %}<span class="avatar-ini" aria-hidden="true">{{ x.nom | initiales }}</span>{% endif %}</span>
+      <span class="confiance-txt"><b>{{ x.nom }}</b><span>{{ x.sport }}</span></span>
+    </li>
     {% endfor %}
   </ul>
 </section>

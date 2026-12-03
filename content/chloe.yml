@@ -55,18 +55,27 @@ semaine:
 instagram:
   titre: Sur Instagram
   publications:
-  - image: assets/img/ig05-handball-premier-match.webp
-    titre: Premier match et ça commence fort
-    lien: https://www.instagram.com/atheleia.sponsoring/p/De9xRL2CPwL/
-  - image: assets/img/ig07-coulisses.webp
-    titre: Une semaine chez Athèleia
-    lien: https://www.instagram.com/atheleia.sponsoring/p/DeZnTkZCHcO/
-  - image: assets/img/ig06-sports-americains.webp
-    titre: Les sports américains débarquent en France
-    lien: https://www.instagram.com/atheleia.sponsoring/p/DerozeuiHbO/
+  - image: assets/img/ig09-breakdance-cercle.webp
+    titre: Bienvenue dans le cercle !
+    lien: https://www.instagram.com/atheleia.sponsoring/p/DgX5BiKiLJu/
+  - image: assets/img/ig10-soiree-partenaires.webp
+    titre: 'Soirée partenaires : mode d''emploi'
+    lien: https://www.instagram.com/atheleia.sponsoring/p/DgPhcJkCKGN/
+  - image: assets/img/ig11-sponsoring-sweat.webp
+    titre: Un sponsoring sportif qui vous ressemble
+    lien: https://www.instagram.com/atheleia.sponsoring/reel/DgF3ddcSidM/
 linkedin:
   titre: Sur LinkedIn
-  publications: []
+  publications:
+  - image: assets/img/ig09-breakdance-cercle.webp
+    titre: 'Le breaking aux JO : une opportunité pour les sponsors'
+    lien: https://www.linkedin.com/in/chlo%C3%A9-brian%C3%A7on-9589a8151/recent-activity/all/
+  - image: assets/img/ig10-soiree-partenaires.webp
+    titre: La soirée partenaires, un vrai levier
+    lien: https://www.linkedin.com/in/chlo%C3%A9-brian%C3%A7on-9589a8151/recent-activity/all/
+  - image: assets/img/li03-sponsoring-sur-mesure.webp
+    titre: Votre sponsoring sur-mesure
+    lien: https://www.linkedin.com/in/chlo%C3%A9-brian%C3%A7on-9589a8151/recent-activity/all/
 equipe:
   titre: Derrière Athèleia, il y a aussi…
   liste:

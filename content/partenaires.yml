@@ -50,12 +50,16 @@ confiance:
   liste:
   - nom: Johan Nigon
     sport: Moto endurance
+    logo: assets/img/nigon-casque.webp
   - nom: Les Aigles de Nice
     sport: Hockey sur glace
+    logo: ''
   - nom: Roller Hockey de Monaco
     sport: Roller hockey
+    logo: assets/img/logo-roller-monaco.webp
   - nom: AS Cannes Mandelieu
     sport: Handball
+    logo: ''
 temoignages:
 - texte: 'M''associer au Nice Volley-Ball via Chloé était une évidence : le sport collectif porte des valeurs d''engagement, de solidarité et de dépassement de soi qui font écho à mon métier.'
   auteur: Thierry Privat

@@ -214,6 +214,7 @@ content:
             fields:
               - { name: nom, label: "Nom", type: string }
               - { name: sport, label: "Sport", type: string }
+              - { name: logo, label: "Logo", type: image, description: "Sans logo, les initiales s'affichent." }
       - name: temoignages
         label: Témoignages
         type: object
