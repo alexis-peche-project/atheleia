@@ -25,24 +25,25 @@ content:
         label: Grande photo d'ouverture
         type: object
         fields:
-          - { name: ligne_1, label: "Titre, première ligne (italique dorée)", type: string }
-          - { name: ligne_2, label: "Titre, deuxième ligne", type: string }
+          - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique doré." }
           - { name: bouton, label: "Texte du bouton", type: string }
           - { name: image, label: "Photo de fond", type: image, description: "Idéalement une photo horizontale d'au moins 2500 pixels de large." }
           - { name: image_alt, label: "Description de la photo (pour l'accessibilité)", type: string }
-          - { name: carte_titre, label: "Petite carte, titre", type: string }
-          - { name: carte_texte, label: "Petite carte, texte", type: text }
-          - { name: carte_image, label: "Petite carte, photo", type: image }
       - name: manifeste
         label: Manifeste
         type: object
         fields:
-          - { name: texte, label: "Grande phrase", type: text, description: "Écrivez [photo] à l'endroit où une petite photo doit apparaître dans la phrase." }
-          - { name: photos, label: "Petites photos de la phrase (dans l'ordre)", type: image, list: true }
+          - { name: texte, label: "Grande phrase", type: text, description: "Un retour à la ligne = un nouveau paragraphe. *mots clés* en italique bordeaux." }
           - { name: image, label: "Photo à droite", type: image }
           - { name: image_alt, label: "Description de la photo", type: string }
           - { name: paragraphe, label: "Paragraphe à droite", type: text }
           - { name: bouton, label: "Texte du bouton", type: string }
+      - name: chiffre
+        label: Chiffre clé (sous le bandeau des clients)
+        type: object
+        fields:
+          - { name: grand, label: "Grand chiffre", type: string }
+          - { name: texte, label: "Phrase", type: text, description: "*mots* en italique bordeaux. Laisser vide pour masquer le bloc." }
       - name: portes
         label: Trois cartes vers les autres pages
         type: object
@@ -69,9 +70,11 @@ content:
               - { name: titre, label: "Titre", type: string }
               - { name: texte, label: "Texte", type: text }
               - { name: image, label: "Photo", type: image }
-      - name: temoignage
-        label: Témoignage
+      - name: temoignages
+        label: Témoignages
         type: object
+        list: { collapsible: { collapsed: true, summary: "{auteur}" } }
+        description: "S'il y en a plusieurs, ils défilent automatiquement."
         fields:
           - { name: texte, label: "Citation (sans guillemets)", type: text }
           - { name: auteur, label: "Nom", type: string }
@@ -125,11 +128,11 @@ content:
               - { name: texte, label: "Texte", type: text }
               - { name: image, label: "Photo", type: image }
       - name: non
-        label: Ce que le sponsoring n'est pas
+        label: Idées reçues
         type: object
         fields:
           - { name: titre, label: "Titre de la section", type: string }
-          - { name: phrases, label: "Phrases", type: string, list: true, description: "Commencer par « Non, » pour le mettre en doré." }
+          - { name: phrases, label: "Phrases", type: string, list: true, description: "Commencer par « Oui, » pour le mettre en doré." }
       - name: methode
         label: La méthode
         type: object
@@ -179,65 +182,45 @@ content:
           - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique bordeaux." }
           - { name: intro, label: "Introduction", type: text }
       - name: liste
-        label: Partenaires (mosaïque et bandeau de l'accueil)
+        label: Clients actuels (mosaïque et bandeau de l'accueil)
         type: object
         list: { collapsible: { collapsed: true, summary: "{nom}" } }
         fields:
           - { name: nom, label: "Nom", type: string, required: true }
           - { name: sport, label: "Sport et type", type: string, description: "Ex. : Hockey sur glace · Association" }
-          - name: style
-            label: Style de la carte
-            type: select
-            options:
-              values:
-                - { name: photo, label: Photo }
-                - { name: logo, label: Logo sur fond blanc }
-                - { name: bleu-nuit, label: Fond bleu nuit (sans image) }
-                - { name: sable, label: Fond sable (sans image) }
-          - { name: image, label: "Photo ou logo", type: image }
-          - { name: mot, label: "Grand mot décoratif (cartes sans image)", type: string }
-          - { name: lien, label: "Lien au clic (facultatif)", type: string, description: "Ex. : #nice-volley pour descendre vers un projet de la page." }
+          - { name: image, label: "Photo de fond", type: image, description: "Sans photo, la carte est bleu nuit." }
+          - { name: logo, label: "Logo (en bas à droite)", type: image }
+          - { name: lien, label: "Lien au clic (facultatif)", type: string }
           - { name: grande, label: "Grande carte", type: boolean }
       - name: tuile_contact
-        label: Carte « Et si c'était votre club ? »
+        label: Bandeau « Et si c'était votre club ? »
         type: object
         fields:
           - { name: etiquette, label: "Petite ligne", type: string }
           - { name: titre, label: "Titre", type: string }
-          - { name: mot, label: "Grand mot décoratif", type: string }
-      - name: cas
-        label: Exemple Nice Volley-Ball
+          - { name: texte, label: "Texte", type: text }
+          - { name: bouton, label: "Texte du bouton", type: string }
+      - name: confiance
+        label: Ils m'ont fait confiance
         type: object
         fields:
           - { name: titre, label: "Titre", type: string }
-          - { name: intro, label: "Introduction", type: text }
-          - name: photos
-            label: Photos
+          - name: liste
+            label: Anciens clients
             type: object
-            list: { collapsible: { collapsed: true, summary: "{legende}" } }
+            list: { collapsible: { collapsed: true, summary: "{nom}" } }
             fields:
-              - { name: image, label: "Photo", type: image }
-              - { name: legende, label: "Légende", type: string }
-          - { name: citation, label: "Citation (sans guillemets)", type: text }
+              - { name: nom, label: "Nom", type: string }
+              - { name: sport, label: "Sport", type: string }
+      - name: temoignages
+        label: Témoignages
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{auteur}" } }
+        description: "S'il y en a plusieurs, ils défilent automatiquement."
+        fields:
+          - { name: texte, label: "Citation (sans guillemets)", type: text }
           - { name: auteur, label: "Nom", type: string }
           - { name: role, label: "Fonction", type: string }
-      - name: projets
-        label: Projets d'athlètes
-        type: object
-        fields:
-          - { name: titre, label: "Titre de la section", type: string }
-          - name: liste
-            label: Projets
-            type: object
-            list: { collapsible: { collapsed: true, summary: "{titre}" } }
-            fields:
-              - { name: ancre, label: "Identifiant (pour les liens)", type: string, description: "En minuscules, sans espace. Ex. : johan-nigon" }
-              - { name: image, label: "Photo", type: image }
-              - { name: etiquette, label: "Étiquette", type: string }
-              - { name: titre, label: "Titre", type: string }
-              - { name: texte, label: "Texte", type: text }
-              - { name: bouton, label: "Texte du bouton", type: string }
-              - { name: lien, label: "Lien du bouton", type: string }
 
   # ------------------------------------------------------------------ QUI SUIS-JE
   - name: chloe
@@ -260,7 +243,6 @@ content:
           - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique bordeaux." }
           - { name: chapo, label: "Phrase d'accroche", type: text }
           - { name: portrait, label: "Portrait", type: image, description: "Photo carrée de préférence, visage centré." }
-          - { name: badge, label: "Étiquette sur le portrait", type: text }
       - name: reperes
         label: Repères
         type: object
@@ -275,12 +257,12 @@ content:
           - { name: titre, label: "Titre", type: string }
           - { name: paragraphes, label: "Paragraphes", type: text, list: true }
       - name: partis
-        label: Mes partis pris
+        label: Mes valeurs
         type: object
         fields:
           - { name: titre, label: "Titre", type: string }
           - name: liste
-            label: Partis pris
+            label: Valeurs
             type: object
             list: { collapsible: { collapsed: true, summary: "{titre}" } }
             fields:
@@ -306,13 +288,40 @@ content:
         fields:
           - { name: titre, label: "Titre", type: string }
           - name: publications
-            label: Publications
+            label: Publications (les 3 meilleures du mois)
             type: object
             list: { collapsible: { collapsed: true, summary: "{titre}" } }
             fields:
               - { name: image, label: "Image", type: image }
               - { name: titre, label: "Titre", type: string }
               - { name: lien, label: "Lien vers la publication", type: string }
+      - name: linkedin
+        label: LinkedIn
+        type: object
+        fields:
+          - { name: titre, label: "Titre", type: string }
+          - name: publications
+            label: Publications (les 3 meilleures du mois, bloc masqué si vide)
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{titre}" } }
+            fields:
+              - { name: image, label: "Image", type: image }
+              - { name: titre, label: "Titre", type: string }
+              - { name: lien, label: "Lien vers la publication", type: string }
+      - name: equipe
+        label: Derrière Athèleia
+        type: object
+        fields:
+          - { name: titre, label: "Titre", type: string }
+          - name: liste
+            label: Personnes
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{nom}" } }
+            fields:
+              - { name: nom, label: "Nom", type: string }
+              - { name: role, label: "Rôle", type: string }
+              - { name: structure, label: "Structure", type: string }
+              - { name: lien, label: "Lien (facultatif)", type: string }
 
   # ------------------------------------------------------------------ CONTACT
   - name: contact

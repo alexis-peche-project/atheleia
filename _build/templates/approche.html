@@ -31,8 +31,8 @@
     <h2 class="titre-large">{{ c.non.titre | t }}</h2>
     <ul class="non">
       {% for phrase in c.non.phrases %}
-      {% if phrase.startswith("Non,") %}
-      <li><b>Non,</b>{{ phrase[4:] }}</li>
+      {% if phrase.startswith("Oui,") or phrase.startswith("Non,") %}
+      <li><b>{{ phrase[:4] }}</b>{{ phrase[4:] }}</li>
       {% else %}
       <li>{{ phrase | t }}</li>
       {% endif %}
@@ -57,7 +57,7 @@
   <div class="gain-cote">
     <h2 class="titre-large">{{ g.titre | t }}</h2>
     <div class="gain-img">{{ img(g.image, g.image_alt) }}</div>
-    <a class="pilule pilule-sombre" href="contact.html"><span>{{ g.bouton }}</span><i>{{ FLECHE }}</i></a>
+    <a class="pilule pilule-sombre grand" href="contact.html"><span>{{ g.bouton }}</span><i>{{ FLECHE }}</i></a>
   </div>
   <ul class="gains">
     {% for point in g.points %}

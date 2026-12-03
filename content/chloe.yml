@@ -10,16 +10,14 @@ presentation:
     Athèleia.'
   chapo: J'accompagne les entreprises dans la mise en place de partenariats sportifs structurés, alignés avec leurs objectifs business.
   portrait: assets/img/chloe-portrait.webp
-  badge: 'Fondatrice d''Athèleia
-
-    Nice'
+  badge: ''
 reperes:
 - chiffre: AMOS
   texte: Sport Business School
 - chiffre: 2 ans +
   texte: sur le terrain, aux côtés des clubs
-- chiffre: 6 sports
-  texte: volley, hockey, roller, handball, moto, course
+- chiffre: Clubs & athlètes
+  texte: associations sportives, clubs professionnels, athlètes individuels
 parcours:
   titre: Mon parcours.
   paragraphes:
@@ -27,14 +25,14 @@ parcours:
   - Depuis plus de deux ans, j'analyse, j'observe, j'améliore, je me trompe et je rebondis, en accompagnant différents sports et différents secteurs d'activité. Ça me donne une vision globale et minutieuse du terrain.
   - 'Des entreprises me suivent depuis mes débuts et sont toujours là aujourd''hui. Ma priorité reste la même : vous écouter. Il n''y a que comme ça que les résultats suivent.'
 partis:
-  titre: Mes partis pris.
+  titre: Mes valeurs.
   liste:
   - titre: Pas de football.
     texte: Choisir mes terrains me permet de rester concentrée là où je peux vraiment faire la différence, et de ne pas travailler avec des clients qui vont à l'encontre de mes valeurs.
   - titre: La transparence.
     texte: Chez Athèleia, je vous accompagne en toute transparence, de la première proposition au bilan de saison.
-  - titre: Le local d'abord.
-    texte: 'Nice, la Côte d''Azur, Monaco : des clubs et des athlètes proches de vos clients et de vos équipes.'
+  - titre: Adaptabilité.
+    texte: Je fais mes propositions en fonction de mon analyse, mais tant que le partenariat n'est pas signé, tout est modifiable selon vos demandes.
 semaine:
   titre: Une semaine chez Athèleia.
   intro: Glissez pour suivre les coulisses.
@@ -50,7 +48,7 @@ semaine:
     texte: J'aide aussi les clubs à organiser des événements pour développer leur B2B ou leurs licenciés.
   - image: assets/img/volley-emotions.webp
     titre: Les yeux partout
-    texte: 'Chaque jour, je regarde les campagnes publicitaires dans la ville, les bus, les trams : elles me donnent des idées.'
+    texte: 'Chaque jour, je regarde les campagnes publicitaires dans la ville, la presse, à la télé, sur les réseaux sociaux et à la radio : elles me donnent des idées.'
   - image: assets/img/volley-equipe.webp
     titre: Rendez-vous
     texte: Des rendez-vous à Sundesk, mon espace de travail, ou directement dans vos locaux.
@@ -66,6 +64,17 @@ instagram:
   - image: assets/img/ig06-sports-americains.webp
     titre: Les sports américains débarquent en France
     lien: https://www.instagram.com/atheleia.sponsoring/p/DerozeuiHbO/
-  - image: assets/img/ig08-sport-sante-mentale.webp
-    titre: Sport et santé mentale
-    lien: https://www.instagram.com/atheleia.sponsoring/p/DeTubZpIdB2/
+linkedin:
+  titre: Sur LinkedIn
+  publications: []
+equipe:
+  titre: Derrière Athèleia, il y a aussi…
+  liste:
+  - nom: Anna Veyrier
+    role: Communication et réseaux sociaux
+    structure: Namua Studio
+    lien: https://linktr.ee/namuastudio
+  - nom: Alexis Bernard
+    role: Site internet
+    structure: AB WebStudio
+    lien: https://ab-webstudio.fr

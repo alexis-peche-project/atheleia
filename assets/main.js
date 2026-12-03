@@ -30,7 +30,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.cont
 document.querySelectorAll('.annee').forEach(el => el.textContent = new Date().getFullYear());
 
 // ---------- apparitions au scroll ----------
-const aReveler = document.querySelectorAll('.titre-large, .titre-geant, .manifeste, .manif-cote, .carte, .porte, .galerie figure, .insta li, .citation, .tuile, .projet, .repere, .parcours-txt, .parti, .gains li, .non li, .suivante-titre, .coordonnees, .chat');
+const aReveler = document.querySelectorAll('.titre-large, .titre-geant, .manifeste, .manif-cote, .carte, .porte, .galerie figure, .insta li, .citation, .tuile, .projet, .repere, .parcours-txt, .parti, .gains li, .non li, .suivante-titre, .coordonnees, .chat, .confiance li, .equipe li, .bandeau-contact, .chiffre-cle');
 const images = document.querySelectorAll('.carte-img, .porte-img, .manif-img, .gain-img, .portrait-rond');
 aReveler.forEach(el => el.classList.add('revele'));
 images.forEach(el => el.classList.add('revele-img'));
@@ -146,3 +146,14 @@ if (form) {
     }
   });
 }
+
+/* témoignages : défilement automatique quand il y en a plusieurs */
+document.querySelectorAll('.defile-avis').forEach(function (bloc) {
+  var avis = bloc.querySelectorAll('.avis'), points = bloc.querySelectorAll('.avis-points i'), i = 0;
+  if (avis.length < 2) return;
+  setInterval(function () {
+    avis[i].classList.remove('actif'); if (points[i]) points[i].classList.remove('on');
+    i = (i + 1) % avis.length;
+    avis[i].classList.add('actif'); if (points[i]) points[i].classList.add('on');
+  }, 7000);
+});

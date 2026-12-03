@@ -121,6 +121,7 @@ def construire(sortie):
         c = charger(nom)
         page = env.get_template(fichier).render(c=c, site=site, page=fichier, suivante=suivante, classe=classe,
                                                 seo=c.get("seo", {}), partenaires_noms=partenaires_noms)
+        page = re.sub(r'<a (?![^>]*target=)([^>]*href="https?://[^"]+")', r'<a target="_blank" rel="noopener" \1', page)
         (sortie / fichier).write_text(page, encoding="utf-8")
         print("page", fichier)
 

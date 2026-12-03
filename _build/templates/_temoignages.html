@@ -1,0 +1,14 @@
+{% if temoignages %}
+<!-- TÉMOIGNAGES (défilent s'il y en a plusieurs) -->
+<section class="section cadre">
+  <div class="temoignages{% if temoignages | length > 1 %} defile-avis{% endif %}" aria-roledescription="carrousel" aria-label="Témoignages">
+    {% for tm in temoignages %}
+    <figure class="citation citation-nuit avis{% if loop.first %} actif{% endif %}">
+      <blockquote><p>« {{ tm.texte | t }} »</p></blockquote>
+      <figcaption><span class="avatar-ini" aria-hidden="true">{{ tm.auteur | initiales }}</span><span><b>{{ tm.auteur }}</b>{{ tm.role }}</span></figcaption>
+    </figure>
+    {% endfor %}
+    {% if temoignages | length > 1 %}<div class="avis-points" aria-hidden="true">{% for tm in temoignages %}<i{% if loop.first %} class="on"{% endif %}></i>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+{% endif %}
