@@ -485,7 +485,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .avis-points i{width:8px;height:8px;border-radius:50%;background:var(--trait)}
 .avis-points i.on{background:var(--bordeaux)}
 .tuile-logo-coin{position:absolute;right:16px;bottom:16px;z-index:3;width:clamp(58px,5vw,76px);height:clamp(58px,5vw,76px);border-radius:16px;background:#fff;display:grid;place-items:center;padding:8px;box-shadow:0 8px 20px rgba(9,22,51,.25)}
-.tuile .tuile-logo-coin img{position:static;inset:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;transform:none!important;translate:none}
+.tuile .tuile-logo-coin img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);max-width:none;object-fit:contain;object-position:center;transform:none!important;translate:none}
 .tuile-logo-coin{overflow:hidden}
 .tuile-nuit .tuile-txt{color:#fff}
 .tuile-nuit .tuile-txt{padding-right:84px}
