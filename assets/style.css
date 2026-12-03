@@ -472,10 +472,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .script{font-family:var(--script);font-weight:700;font-size:1.45em;line-height:.8;color:var(--bordeaux);letter-spacing:0}
 .portes-titre{max-width:none}
 .portes{margin-top:40px}
-.chiffre-cle{text-align:center;padding-top:clamp(70px,8vw,120px);display:flex;flex-direction:column;align-items:center;gap:22px}
-.chiffre-etiquette{display:inline-flex;align-items:center;gap:14px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--bordeaux)}
-.chiffre-etiquette::before,.chiffre-etiquette::after{content:"";width:40px;height:1px;background:var(--or)}
-.chiffre-texte{font-family:var(--titre);font-weight:700;font-size:clamp(28px,3.4vw,52px);line-height:1.18;max-width:28ch;color:var(--nuit)}
+.chiffre-cle{margin-top:clamp(50px,6vw,90px)}
+.chiffre-carte{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(24px,4vw,64px);background:#fff;border-radius:28px;padding:clamp(28px,3.4vw,52px) clamp(30px,4.4vw,70px);border-left:6px solid var(--bordeaux)}
+.chiffre-nombre{font-family:var(--titre);font-weight:700;font-size:clamp(96px,11vw,170px);line-height:.8;color:var(--bordeaux);font-feature-settings:"lnum" 1;letter-spacing:-.02em}
+.chiffre-nombre sup{font-size:.38em;vertical-align:top;position:relative;top:.08em;margin-left:.04em;letter-spacing:0}
+.chiffre-etiquette{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bordeaux);margin-bottom:12px}
+.chiffre-texte{font-family:var(--titre);font-weight:700;font-size:clamp(24px,2.8vw,42px);line-height:1.2;max-width:44ch;color:var(--nuit)}
+@media (max-width:700px){.chiffre-carte{grid-template-columns:1fr;gap:14px}}
 .temoignages .citation{padding:clamp(24px,3vw,40px) clamp(26px,3.4vw,48px)}
 .temoignages .citation p{font-size:clamp(20px,1.9vw,28px);max-width:none}
 .temoignages .citation figcaption{margin-top:20px}

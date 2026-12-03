@@ -42,6 +42,8 @@ content:
         label: Chiffre clé (sous le bandeau des clients)
         type: object
         fields:
+          - { name: nombre, label: "Grand chiffre", type: string }
+          - { name: exposant, label: "Exposant du chiffre (ex. : e)", type: string }
           - { name: etiquette, label: "Petite étiquette au-dessus", type: string }
           - { name: texte, label: "Phrase", type: text, description: "*mots* en italique bordeaux. Laisser vide pour masquer le bloc." }
       - name: portes

@@ -36,9 +36,14 @@
 
 {% if c.chiffre and c.chiffre.texte %}
 <!-- CHIFFRE CLÉ -->
-<section class="section cadre chiffre-cle">
-  {% if c.chiffre.etiquette %}<p class="chiffre-etiquette">{{ c.chiffre.etiquette }}</p>{% endif %}
-  <p class="chiffre-texte">{{ c.chiffre.texte | t }}</p>
+<section class="cadre chiffre-cle">
+  <div class="chiffre-carte">
+    {% if c.chiffre.nombre %}<p class="chiffre-nombre" aria-hidden="true">{{ c.chiffre.nombre }}<sup>{{ c.chiffre.exposant }}</sup></p>{% endif %}
+    <div>
+      {% if c.chiffre.etiquette %}<p class="chiffre-etiquette">{{ c.chiffre.etiquette }}</p>{% endif %}
+      <p class="chiffre-texte">{{ c.chiffre.texte | t }}</p>
+    </div>
+  </div>
 </section>
 {% endif %}
 
