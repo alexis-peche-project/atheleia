@@ -37,7 +37,7 @@ liste:
 - nom: Davy Sénécail
   sport: Course à pied · Athlète
   image: assets/img/davy-course.webp
-  logo: assets/img/logo-davy-senecail.webp
+  logo: ''
   lien: ''
   grande: false
 tuile_contact:

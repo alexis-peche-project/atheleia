@@ -37,7 +37,7 @@
 {% if c.chiffre and c.chiffre.texte %}
 <!-- CHIFFRE CLÉ -->
 <section class="section cadre chiffre-cle">
-  <p class="chiffre-grand" aria-hidden="true">{{ c.chiffre.grand }}</p>
+  {% if c.chiffre.etiquette %}<p class="chiffre-etiquette">{{ c.chiffre.etiquette }}</p>{% endif %}
   <p class="chiffre-texte">{{ c.chiffre.texte | t }}</p>
 </section>
 {% endif %}

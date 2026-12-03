@@ -42,7 +42,7 @@ content:
         label: Chiffre clé (sous le bandeau des clients)
         type: object
         fields:
-          - { name: grand, label: "Grand chiffre", type: string }
+          - { name: etiquette, label: "Petite étiquette au-dessus", type: string }
           - { name: texte, label: "Phrase", type: text, description: "*mots* en italique bordeaux. Laisser vide pour masquer le bloc." }
       - name: portes
         label: Trois cartes vers les autres pages
