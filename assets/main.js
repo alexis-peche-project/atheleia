@@ -94,12 +94,6 @@ document.querySelectorAll('.horiz').forEach(h => {
   });
   addEventListener('pointerup', () => { bas = false; h.classList.remove('glisse'); });
   h.addEventListener('click', e => { if (bouge) e.preventDefault(); }, true);
-  h.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && h.scrollWidth > h.clientWidth) {
-      const auBout = (e.deltaY > 0 && h.scrollLeft + h.clientWidth >= h.scrollWidth - 2) || (e.deltaY < 0 && h.scrollLeft <= 0);
-      if (!auBout) { e.preventDefault(); h.scrollLeft += e.deltaY; }
-    }
-  }, { passive: false });
 });
 
 // ---------- formulaire conversationnel (page contact) ----------

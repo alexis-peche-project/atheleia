@@ -20,8 +20,8 @@ reperes:
   texte: associations sportives, clubs professionnels, athlètes individuels
 parcours:
   titre: Mon parcours.
-  image: assets/img/semaine-terrain.webp
-  image_alt: Match de hockey suivi par Chloé Briançon
+  image: assets/img/porte-chloe.webp
+  image_alt: Chloé Briançon
   etapes:
   - repere: Le point de départ
     texte: Après AMOS Business School, j'ai monté Athèleia pour aider les clubs, les athlètes et les entreprises qui veulent utiliser le sport comme moyen de communication.

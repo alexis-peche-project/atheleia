@@ -303,19 +303,19 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .repere{background:#fff;border-radius:24px;padding:26px 28px;display:flex;flex-direction:column;gap:6px}
 .repere b{font-family:var(--titre);font-weight:700;font-size:clamp(28px,2.8vw,42px);letter-spacing:-.01em;color:var(--nuit)}
 .repere span{color:var(--gris)}
-.parcours{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(32px,5vw,90px);align-items:start}
+.parcours{display:grid;grid-template-columns:1fr 1.4fr;column-gap:clamp(32px,5vw,90px);align-items:start}
 .parcours-txt p{font-size:clamp(17px,1.4vw,20px);color:var(--encre);margin-bottom:18px;max-width:56ch}
 .parcours-txt p:first-child{font-weight:500}
 
 .partis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
 .parti{border-radius:28px;padding:clamp(26px,3vw,40px);min-height:340px;display:flex;flex-direction:column;transition:transform .5s var(--ease)}
 .parti:hover{transform:translateY(-8px) rotate(-.6deg)}
-.parti-num{font-feature-settings:"lnum" 1;font-family:var(--titre);font-weight:700;font-size:clamp(60px,6vw,96px);line-height:.8;letter-spacing:-.01em;margin-bottom:auto}
-.parti h3{font-family:var(--titre);font-weight:700;font-size:clamp(24px,2.2vw,34px);margin-top:40px}
+.parti-num{font-feature-settings:"lnum" 1;font-family:var(--titre);font-weight:700;font-size:clamp(60px,6vw,96px);line-height:.8;letter-spacing:-.01em;margin-bottom:0}
+.parti h3{font-family:var(--titre);font-weight:700;font-size:clamp(24px,2.2vw,34px);margin-top:clamp(48px,5vw,80px);line-height:1.1}
 .parti p{margin-top:12px;font-size:16px;opacity:.85}
 .parti-nuit{background:var(--nuit);color:#fff}.parti-nuit .parti-num{color:var(--or)}
-.parti-sable{background:var(--sable);color:var(--nuit)}.parti-sable .parti-num{color:#fff}
-.parti-blanc{background:#fff}.parti-blanc .parti-num{color:var(--sable)}
+.parti-sable{background:var(--sable);color:var(--nuit)}.parti-sable .parti-num{color:var(--nuit)}
+.parti-blanc{background:#fff}.parti-blanc .parti-num{color:var(--bordeaux)}
 
 .horiz-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .horiz-tete .intro{margin-top:0}
@@ -531,7 +531,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .equipe li{display:flex}
 .equipe li>a,.equipe li>div{flex:1}
 .manif-img{aspect-ratio:1/1}
-.galerie-bande{background:var(--sable);overflow:hidden;padding:clamp(10px,2vw,30px) 0 clamp(60px,7vw,100px)}
+.galerie-bande{background:var(--nuit);overflow:hidden;padding:clamp(50px,6vw,90px) 0}
 .galerie-piste{display:flex;gap:18px;width:max-content;animation:galerie 60s linear infinite}
 .galerie-bande:hover .galerie-piste{animation-play-state:paused}
 .galerie-piste figure{margin:0;width:clamp(220px,22vw,340px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;flex:none}
@@ -540,18 +540,19 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 @media (prefers-reduced-motion:reduce){.galerie-piste{animation:none}}
 .porte:nth-child(3) .porte-img img{object-position:72% 30%}
 .portrait-rond img{object-position:50% 28%}
-.parcours-cote{position:sticky;top:110px}
-.parcours-img{margin-top:32px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;max-width:440px}
-.parcours-img img{width:100%;height:100%;object-fit:cover}
+.parcours-cote{display:contents}
+.parcours>.parcours-cote>h2{grid-column:1/-1;margin-bottom:clamp(8px,1.5vw,20px)}
+.parcours-img{border-radius:var(--r);overflow:hidden;height:100%;min-height:420px;align-self:stretch}
+.parcours-img{position:relative}.parcours-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
 .frise{list-style:none;margin:0;padding:0;position:relative}
-.frise::before{content:"";position:absolute;left:27px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--or),var(--bordeaux))}
+.frise::before{content:"";position:absolute;left:27px;top:28px;bottom:40px;width:2px;background:linear-gradient(var(--or),var(--bordeaux))}
 .frise li{display:grid;grid-template-columns:56px 1fr;gap:22px;padding-bottom:34px;position:relative}
 .frise-num{width:56px;height:56px;border-radius:50%;background:var(--nuit);color:var(--or);display:grid;place-items:center;font-family:var(--titre);font-weight:700;font-size:22px;font-feature-settings:"lnum" 1;position:relative;z-index:1}
-.frise b{display:block;font-family:var(--titre);font-weight:700;font-size:clamp(24px,2.2vw,32px);line-height:1.1;margin:10px 0 10px;color:var(--nuit)}
+.frise b{display:block;font-family:var(--titre);font-weight:700;font-size:clamp(24px,2.2vw,32px);line-height:56px;margin:0 0 6px;color:var(--nuit)}
 .frise p{font-size:clamp(16px,1.25vw,18px);color:var(--encre);max-width:56ch;line-height:1.6}
 .parcours-citation{margin:10px 0 0 78px;padding:26px 30px;background:var(--bordeaux);color:#fff;border-radius:22px;font-family:var(--titre);font-weight:700;font-size:clamp(24px,2.2vw,34px);line-height:1.2}
 .parcours-citation em{font-family:var(--serif);font-weight:400;color:var(--or);font-size:.9em}
-@media (max-width:900px){.parcours-cote{position:static}.parcours-citation{margin-left:0}}
+@media (max-width:900px){.parcours-img{min-height:0;aspect-ratio:4/3}.parcours-citation{margin-left:0}}
 .tuile-logo-coin.large{width:clamp(120px,11vw,160px);height:clamp(58px,5vw,76px)}
 .tuile:has(.tuile-logo-coin) .tuile-txt{padding-right:clamp(80px,7vw,100px)}
 .tuile:has(.tuile-logo-coin.large) .tuile-txt{padding-right:clamp(140px,12.5vw,180px)}
