@@ -196,6 +196,7 @@ content:
           - { name: logo, label: "Logo (en bas à droite)", type: image }
           - { name: lien, label: "Lien au clic (facultatif)", type: string }
           - { name: grande, label: "Grande carte", type: boolean }
+          - { name: logo_large, label: "Logo horizontal (pastille plus large)", type: boolean }
       - name: tuile_contact
         label: Bandeau « Et si c'était votre club ? »
         type: object
@@ -260,7 +261,16 @@ content:
         type: object
         fields:
           - { name: titre, label: "Titre", type: string }
-          - { name: paragraphes, label: "Paragraphes", type: text, list: true }
+          - { name: image, label: "Photo", type: image }
+          - { name: image_alt, label: "Description de la photo", type: string }
+          - name: etapes
+            label: Étapes
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{repere}" } }
+            fields:
+              - { name: repere, label: "Titre de l'étape", type: string }
+              - { name: texte, label: "Texte", type: text }
+          - { name: citation, label: "Citation en bordeaux (*mots* en doré)", type: string }
       - name: partis
         label: Mes valeurs
         type: object

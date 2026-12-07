@@ -20,10 +20,16 @@ reperes:
   texte: associations sportives, clubs professionnels, athlètes individuels
 parcours:
   titre: Mon parcours.
-  paragraphes:
-  - Après AMOS Business School, j'ai monté Athèleia pour aider les clubs, les athlètes et les entreprises qui veulent utiliser le sport comme moyen de communication.
-  - Depuis plus de trois ans, j'analyse, j'observe, j'améliore, je me trompe et je rebondis, en accompagnant différents sports et différents secteurs d'activité. Ça me donne une vision globale et minutieuse du terrain.
-  - 'Des entreprises me suivent depuis mes débuts et sont toujours là aujourd''hui. Ma priorité reste la même : vous écouter. Il n''y a que comme ça que les résultats suivent.'
+  image: assets/img/semaine-terrain.webp
+  image_alt: Match de hockey suivi par Chloé Briançon
+  etapes:
+  - repere: Le point de départ
+    texte: Après AMOS Business School, j'ai monté Athèleia pour aider les clubs, les athlètes et les entreprises qui veulent utiliser le sport comme moyen de communication.
+  - repere: Le terrain
+    texte: Depuis plus de trois ans, j'analyse, j'observe, j'améliore, je me trompe et je rebondis, en accompagnant différents sports et différents secteurs d'activité. Ça me donne une vision globale et minutieuse du terrain.
+  - repere: Aujourd’hui
+    texte: 'Des entreprises me suivent depuis mes débuts et sont toujours là aujourd''hui. Ma priorité reste la même : vous écouter. Il n''y a que comme ça que les résultats suivent.'
+  citation: 'Ma priorité reste la même : *vous écouter.*'
 partis:
   titre: Mes valeurs.
   liste:
@@ -84,6 +90,6 @@ equipe:
     structure: Namua Studio
     lien: https://linktr.ee/namuastudio
   - nom: Alexis Bernard
-    role: Site internet
+    role: Site web
     structure: AB WebStudio
     lien: https://ab-webstudio.fr

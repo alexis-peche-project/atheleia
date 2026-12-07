@@ -40,6 +40,7 @@ liste:
   logo: assets/img/logo-bipolarite-france.webp
   lien: ''
   grande: false
+  logo_large: true
 tuile_contact:
   etiquette: Votre entreprise
   titre: Et si c'était votre club ?

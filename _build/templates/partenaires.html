@@ -18,7 +18,7 @@
       {% if p.lien %}<a class="tuile-in" href="{{ p.lien }}" data-curseur="Voir">{% else %}<div class="tuile-in">{% endif %}
         {% if p.image %}{{ img(p.image, "") }}{% else %}<span class="tuile-grand-mot" aria-hidden="true">{{ (p.sport or p.nom).split('·')[0].strip().split(' ')[0] }}</span>{% endif %}
         <span class="tuile-txt"><span class="tuile-sport">{{ p.sport }}</span><b>{{ p.nom }}</b></span>
-        {% if p.logo %}<span class="tuile-logo-coin">{{ img(p.logo, "Logo " ~ p.nom) }}</span>{% endif %}
+        {% if p.logo %}<span class="tuile-logo-coin{{ ' large' if p.logo_large }}">{{ img(p.logo, "Logo " ~ p.nom) }}</span>{% endif %}
       {% if p.lien %}</a>{% else %}</div>{% endif %}
     </li>
     {% endfor %}

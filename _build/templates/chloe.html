@@ -24,12 +24,20 @@
 </section>
 
 <!-- PARCOURS -->
+{% set pc = c.parcours %}
 <section class="section cadre parcours">
-  <h2 class="titre-large">{{ c.parcours.titre | t }}</h2>
-  <div class="parcours-txt">
-    {% for para in c.parcours.paragraphes %}
-    <p>{{ para | t }}</p>
-    {% endfor %}
+  <div class="parcours-cote">
+    <h2 class="titre-large">{{ pc.titre | t }}</h2>
+    {% if pc.image %}<div class="parcours-img">{{ img(pc.image, pc.image_alt) }}</div>{% endif %}
+  </div>
+  <div class="parcours-droite">
+    <ol class="frise">
+      {% for e in pc.etapes or [] %}
+      <li><span class="frise-num">{{ "%02d" | format(loop.index) }}</span><div><b>{{ e.repere }}</b><p>{{ e.texte | t }}</p></div></li>
+      {% endfor %}
+      {% if not pc.etapes %}{% for para in pc.paragraphes %}<li><span class="frise-num">{{ "%02d" | format(loop.index) }}</span><div><p>{{ para | t }}</p></div></li>{% endfor %}{% endif %}
+    </ol>
+    {% if pc.citation %}<blockquote class="parcours-citation">« {{ pc.citation | t }} »</blockquote>{% endif %}
   </div>
 </section>
 
