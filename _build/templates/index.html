@@ -80,6 +80,15 @@
   </div>
 </section>
 
+{% if c.cercle.galerie %}
+<!-- GALERIE QUI DÉFILE -->
+<section class="galerie-bande" aria-label="Photos des clubs et athlètes accompagnés">
+  <div class="galerie-piste">
+    {% for tour in [1, 2] %}{% for im in c.cercle.galerie %}<figure{% if tour == 2 %} aria-hidden="true"{% endif %}>{{ img(im) }}</figure>{% endfor %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {% set a = c.appel %}
 <!-- APPEL -->
 <section class="section cadre">

@@ -51,6 +51,17 @@ temoignages:
 cercle:
   phrase: Vous ne sponsorisez pas seulement un sport. Vous vous associez aux émotions qu'il génère.
   image: assets/img/cercle-volley.webp
+  galerie:
+  - assets/img/hero-nvb.webp
+  - assets/img/equipe-auron.webp
+  - assets/img/davy-mer.webp
+  - assets/img/hero-jokers.webp
+  - assets/img/semaine-evenement.webp
+  - assets/img/equipe-nhca.webp
+  - assets/img/hero-nhca.webp
+  - assets/img/semaine-terrain.webp
+  - assets/img/equipe-aubagne.webp
+  - assets/img/hero-auron.webp
 appel:
   debut: Et si on parlait de votre
   mot_entoure: projet

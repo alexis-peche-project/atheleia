@@ -142,7 +142,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .section{padding-top:clamp(80px,10vw,150px)}
 
 /* manifeste */
-.manif-grille{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(32px,5vw,90px);align-items:center}
+.manif-grille{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(32px,5vw,90px);align-items:start}
 .manifeste{font-family:var(--titre);font-weight:700;font-size:clamp(32px,3.9vw,62px);line-height:1.12;letter-spacing:-.005em}
 .manifeste>span{display:block}
 .manifeste>span+span{margin-top:.55em}
@@ -178,7 +178,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .num{position:absolute;top:0;right:6px;font-family:var(--titre);font-weight:700;font-size:clamp(60px,6vw,96px);line-height:.8;color:var(--bordeaux);letter-spacing:-.01em;z-index:2;font-feature-settings:"lnum" 1;font-variant-numeric:lining-nums}
 
 /* cercle qui grandit au scroll */
-.bulle{height:220vh;position:relative;margin-top:clamp(80px,10vw,150px)}
+.bulle{height:180vh;position:relative;margin-top:clamp(80px,10vw,150px)}
 .bulle-colle{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
 .bulle-rond{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;border-radius:50%;background:var(--sable);transform:translate(-50%,-50%) scale(var(--s,.12));will-change:transform}
 .bulle-mot{position:relative;display:flex;align-items:center;font-family:var(--titre);font-weight:700;font-size:clamp(84px,17vw,280px);letter-spacing:-.01em;line-height:1;color:var(--nuit);gap:.02em}
@@ -530,4 +530,13 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .chiffre-source{margin-top:14px;font-size:13px;color:var(--gris)}
 .equipe li{display:flex}
 .equipe li>a,.equipe li>div{flex:1}
-.manif-img{aspect-ratio:4/5}
+.manif-img{aspect-ratio:1/1}
+.galerie-bande{background:var(--sable);overflow:hidden;padding:clamp(10px,2vw,30px) 0 clamp(60px,7vw,100px)}
+.galerie-piste{display:flex;gap:18px;width:max-content;animation:galerie 60s linear infinite}
+.galerie-bande:hover .galerie-piste{animation-play-state:paused}
+.galerie-piste figure{margin:0;width:clamp(220px,22vw,340px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;flex:none}
+.galerie-piste img{width:100%;height:100%;object-fit:cover}
+@keyframes galerie{to{transform:translateX(calc(-50% - 9px))}}
+@media (prefers-reduced-motion:reduce){.galerie-piste{animation:none}}
+.porte:nth-child(3) .porte-img img{object-position:72% 30%}
+.portrait-rond img{object-position:50% 28%}
