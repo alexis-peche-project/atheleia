@@ -556,3 +556,5 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--bordea
 .tuile:has(.tuile-logo-coin) .tuile-txt{padding-right:clamp(80px,7vw,100px)}
 .tuile:has(.tuile-logo-coin.large) .tuile-txt{padding-right:clamp(140px,12.5vw,180px)}
 .tuile-txt b{overflow-wrap:break-word}
+.confiance li{min-width:0}
+@media (max-width:600px){.confiance{grid-template-columns:1fr}}
