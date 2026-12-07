@@ -12,32 +12,32 @@ entete:
 liste:
 - nom: Nice Volley-Ball
   sport: Volley · Club professionnel
-  image: assets/img/volley-emotions.webp
+  image: assets/img/equipe-nvb.webp
   logo: assets/img/logo-nice-volley.webp
   lien: ''
   grande: true
 - nom: Nice Hockey Côte d'Azur
   sport: Hockey sur glace · Association
-  image: ''
+  image: assets/img/equipe-nhca.webp
   logo: assets/img/logo-nhca.webp
   lien: ''
   grande: false
 - nom: Hockey Club d'Auron
   sport: Hockey sur glace · Club
-  image: ''
-  logo: ''
+  image: assets/img/equipe-auron.webp
+  logo: assets/img/logo-auron.webp
   lien: ''
   grande: false
 - nom: Les Jokers d'Aubagne
   sport: Roller hockey · Roller Hockey d'Aubagne
-  image: ''
+  image: assets/img/equipe-aubagne.webp
   logo: assets/img/logo-roller-aubagne.webp
   lien: ''
   grande: false
 - nom: Davy Sénécail
   sport: Course à pied · Athlète
-  image: assets/img/davy-course.webp
-  logo: ''
+  image: assets/img/davy-mer.webp
+  logo: assets/img/logo-bipolarite-france.webp
   lien: ''
   grande: false
 tuile_contact:
@@ -53,13 +53,13 @@ confiance:
     logo: assets/img/nigon-casque.webp
   - nom: Les Aigles de Nice
     sport: Hockey sur glace
-    logo: ''
+    logo: assets/img/logo-aigles-nice.webp
   - nom: Roller Hockey de Monaco
     sport: Roller hockey
     logo: assets/img/logo-roller-monaco.webp
   - nom: AS Cannes Mandelieu
     sport: Handball
-    logo: ''
+    logo: assets/img/logo-cannes-mandelieu.webp
 temoignages:
 - texte: 'M''associer au Nice Volley-Ball via Chloé était une évidence : le sport collectif porte des valeurs d''engagement, de solidarité et de dépassement de soi qui font écho à mon métier.'
   auteur: Thierry Privat

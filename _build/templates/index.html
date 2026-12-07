@@ -3,13 +3,17 @@
 {% set h = c.hero %}
 <!-- HERO -->
 <section class="hero">
-  {{ img(h.image, h.image_alt, "hero-fond", False, 'fetchpriority="high"') }}
+  {% set images = h.images or [h.image] %}
+  <div class="hero-diapos">
+    {% for im in images %}{{ img(im, h.image_alt if loop.first else "", "hero-fond" ~ (" actif" if loop.first else ""), not loop.first, 'fetchpriority="high"' if loop.first else "") }}{% endfor %}
+  </div>
   <div class="hero-voile"></div>
   <div class="hero-centre">
     <h1 class="lignes-titre hero-titre">
       {% for l in h.titre | lignes %}<span class="ligne"><span>{{ l }}</span></span>
       {% endfor %}
     </h1>
+    {% if h.slogan %}<p class="hero-slogan apparait-tard">{{ h.slogan | t }}</p>{% endif %}
     <a class="pilule pilule-clair apparait-tard" href="contact.html"><span>{{ h.bouton }}</span><i>{{ FLECHE }}</i></a>
   </div>
 </section>
@@ -42,6 +46,7 @@
     <div>
       {% if c.chiffre.etiquette %}<p class="chiffre-etiquette">{{ c.chiffre.etiquette }}</p>{% endif %}
       <p class="chiffre-texte">{{ c.chiffre.texte | t }}</p>
+      {% if c.chiffre.source %}<p class="chiffre-source">Source : {{ c.chiffre.source }}</p>{% endif %}
     </div>
   </div>
 </section>

@@ -2,48 +2,55 @@ seo:
   titre: Athèleia — Sponsoring sportif pour les entreprises à Nice
   description: 'Athèleia accompagne les entreprises de la Côte d''Azur dans leurs partenariats sportifs : analyse, choix du club ou de l''athlète, négociation, activation.'
 hero:
-  titre: 'Une histoire.
+  titre: 'Le sponsoring sportif,
 
-    Vos objectifs.
+    *un levier de développement*
 
-    *Notre succès.*'
+    pour votre business.'
+  slogan: Une histoire. Vos objectifs. Notre succès.
   bouton: Parlons de votre projet
-  image: assets/img/volley-emotions.webp
-  image_alt: Joueurs du Nice Volley-Ball qui célèbrent un point
+  images:
+  - assets/img/hero-nvb.webp
+  - assets/img/hero-nhca.webp
+  - assets/img/hero-auron.webp
+  - assets/img/hero-jokers.webp
+  - assets/img/hero-davy.webp
+  image_alt: 'Les clubs et athlètes accompagnés par Athèleia : volley, hockey, roller, course'
 manifeste:
   texte: 'Le sponsoring sportif ne se limite pas à apposer *un logo sur un maillot.*
 
     Il doit s''intégrer à *votre stratégie* et produire *un impact concret* pour votre entreprise.'
-  image: assets/img/volley-match.webp
-  image_alt: Phase de jeu au Nice Volley-Ball
-  paragraphe: J'accompagne les entreprises à utiliser le sport comme moyen de communication, en accord avec leurs objectifs business.
+  image: assets/img/chloe-bureau.webp
+  image_alt: Chloé Briançon au travail
+  paragraphe: J'accompagne votre entreprise à utiliser le sport comme moyen de communication, en accord avec vos objectifs business.
   bouton: Découvrir l'approche
 chiffre:
   nombre: '3'
   exposant: e
   etiquette: Le saviez-vous ?
   texte: Le sponsoring sportif est devenu le *troisième moyen de communication*, après la télévision et les réseaux sociaux.
+  source: Sponsora
 portes:
   titre: Trois façons de découvrir Athèleia.
   approche:
     titre: L'approche
     texte: 'Analyser, identifier, négocier, activer : la méthode en sept étapes.'
-    image: assets/img/volley-sponsors.webp
+    image: assets/img/porte-approche.webp
   partenaires:
     titre: Les partenaires
     texte: 'Volley, hockey, roller, voile, course : les sports et les entreprises accompagnés.'
-    image: assets/img/volley-equipe.webp
+    image: assets/img/porte-partenaires.webp
   chloe:
     titre: Qui suis-je
     texte: Chloé Briançon, fondatrice d'Athèleia.
-    image: assets/img/chloe-portrait.webp
+    image: assets/img/porte-chloe.webp
 temoignages:
 - texte: Je recommande sincèrement Athèleia à toute entreprise qui souhaite s'engager dans le sponsoring sportif local de manière simple, humaine et bien accompagnée.
   auteur: Thierry Privat
   role: Agent général AXA Prévoyance & Patrimoine, partenaire du Nice Volley-Ball
 cercle:
   phrase: Vous ne sponsorisez pas seulement un sport. Vous vous associez aux émotions qu'il génère.
-  image: assets/img/volley-equipe.webp
+  image: assets/img/cercle-volley.webp
 appel:
   debut: Et si on parlait de votre
   mot_entoure: projet

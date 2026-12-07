@@ -26,8 +26,9 @@ content:
         type: object
         fields:
           - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique doré." }
+          - { name: slogan, label: "Slogan (sous le titre)", type: string }
+          - { name: images, label: "Photos de fond (elles défilent)", type: image, list: true }
           - { name: bouton, label: "Texte du bouton", type: string }
-          - { name: image, label: "Photo de fond", type: image, description: "Idéalement une photo horizontale d'au moins 2500 pixels de large." }
           - { name: image_alt, label: "Description de la photo (pour l'accessibilité)", type: string }
       - name: manifeste
         label: Manifeste
@@ -46,6 +47,7 @@ content:
           - { name: exposant, label: "Exposant du chiffre (ex. : e)", type: string }
           - { name: etiquette, label: "Petite étiquette au-dessus", type: string }
           - { name: texte, label: "Phrase", type: text, description: "*mots* en italique bordeaux. Laisser vide pour masquer le bloc." }
+          - { name: source, label: "Source", type: string }
       - name: portes
         label: Trois cartes vers les autres pages
         type: object

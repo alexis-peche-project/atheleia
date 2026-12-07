@@ -14,16 +14,16 @@ role:
   cartes:
   - titre: Analyser
     texte: 'Vos enjeux : visibilité, image, notoriété, RSE, réseau. On part de vous, de votre histoire, de vos objectifs.'
-    image: assets/img/volley-emotions.webp
+    image: assets/img/role-analyser.webp
   - titre: Identifier
     texte: Le partenariat sportif qui sera le plus adapté à votre entreprise et à vos objectifs.
-    image: assets/img/volley-match.webp
+    image: assets/img/role-identifier.webp
   - titre: Négocier
     texte: Les contreparties, le calendrier, le contrat. Un partenariat clair et formalisé pour les deux parties.
-    image: assets/img/volley-sponsors.webp
+    image: assets/img/role-negocier.webp
   - titre: Activer
     texte: Soirées partenaires, contenus, rencontres avec les joueurs.
-    image: assets/img/volley-ambiance.webp
+    image: assets/img/role-activer.webp
 non:
   titre: Les idées reçues sur le sponsoring sportif.
   phrases:
@@ -50,8 +50,8 @@ methode:
     texte: On fait le point, on ajuste, et on prépare la saison suivante ensemble. Votre satisfaction est le plus important.
 gains:
   titre: Ce que vous y gagnez.
-  image: assets/img/volley-equipe.webp
-  image_alt: L'équipe du Nice Volley-Ball après une victoire
+  image: assets/img/gains-chloe.webp
+  image_alt: Chloé Briançon en rendez-vous de travail
   bouton: Parlons-en
   points:
   - titre: La connaissance du terrain

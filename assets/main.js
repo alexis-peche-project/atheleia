@@ -157,3 +157,16 @@ document.querySelectorAll('.defile-avis').forEach(function (bloc) {
     avis[i].classList.add('actif'); if (points[i]) points[i].classList.add('on');
   }, 7000);
 });
+
+/* accueil : les photos de fond défilent */
+(function () {
+  var fonds = document.querySelectorAll('.hero-diapos .hero-fond');
+  if (fonds.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i = 0;
+  fonds.forEach(function (f) { f.loading = 'eager'; });
+  setInterval(function () {
+    fonds[i].classList.remove('actif');
+    i = (i + 1) % fonds.length;
+    fonds[i].classList.add('actif');
+  }, 5000);
+})();

@@ -86,7 +86,7 @@
     {% for pers in c.equipe.liste %}
     <li>{% if pers.lien %}<a href="{{ pers.lien }}">{% else %}<div>{% endif %}
       <span class="avatar-ini" aria-hidden="true">{{ pers.nom | initiales }}</span>
-      <span class="equipe-txt"><b>{{ pers.nom }}</b><span>{{ pers.role }}{% if pers.structure %} · {{ pers.structure }}{% endif %}</span></span>
+      <span class="equipe-txt"><b>{{ pers.nom }}</b><span>{{ pers.role }}</span>{% if pers.structure %}<span>{{ pers.structure }}</span>{% endif %}</span>
       {% if pers.lien %}<i class="rond rond-sombre">{{ FLECHE }}</i></a>{% else %}</div>{% endif %}</li>
     {% endfor %}
   </ul>
