@@ -1,398 +1,504 @@
-# Interface d'édition du site Athèleia (Pages CMS — https://app.pagescms.org)
-# Chaque entrée ci-dessous correspond à une page du site. Les textes sont dans content/*.yml.
-# Astuces pour les textes : *mot* = mot en italique bordeaux ; un retour à la ligne = une nouvelle ligne.
+# Back-office du site Athèleia : Pages CMS (https://app.pagescms.org)
+# Les textes sont dans content/*.yml, les photos dans assets/img/.
+# Chaque enregistrement crée un commit et republie le site en 1 à 2 minutes.
+#
+# Rangement de la barre latérale :
+#   1. À mettre à jour      → publications du mois, témoignages (les gestes fréquents)
+#   2. Les pages du site    → une entrée par page, dans l'ordre du menu
+#   3. Réglages             → coordonnées, mentions légales
+#
+# Conventions d'écriture rappelées dans les aides : `*mot*` = italique de couleur,
+# un retour à la ligne = une nouvelle ligne sur le site.
+# Vérifier toute modification de ce fichier avec le schéma officiel avant de pousser.
+
+settings:
+  content:
+    merge: true          # un champ absent de ce fichier n'est jamais effacé à l'enregistrement
+  commit:
+    identity: user       # l'historique affiche le nom de la personne qui a modifié
+    templates:
+      update: "Mise à jour : {path} (Pages CMS)"
+      create: "Ajout : {path} (Pages CMS)"
+      delete: "Suppression : {path} (Pages CMS)"
+      rename: "Renommage : {path} (Pages CMS)"
 
 media:
+  label: Photos du site
+  icon: Image01
   input: assets/img
   output: assets/img
-  categories: [image]
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe           # « Photo Chloé 2.JPG » devient « photo-chloe-2.jpg »
+  maxsize: 15MB
 
 content:
-  # ------------------------------------------------------------------ ACCUEIL
-  - name: accueil
-    label: Accueil
-    type: file
-    path: content/accueil.yml
-    format: yaml
-    fields:
-      - name: seo
-        label: Référencement Google
-        type: object
+
+  # =================================================================== À METTRE À JOUR
+  - name: frequent
+    label: À mettre à jour
+    type: group
+    items:
+
+      - name: publications
+        label: Publications du mois
+        icon: Instagram
+        description: "Les 3 publications Instagram et LinkedIn affichées en bas de la page **Qui suis-je**. À changer une fois par mois : remplacer l'image, le titre et le lien de chaque carte, puis **Save**."
+        type: file
+        path: content/publications.yml
+        format: yaml
+        operations: { delete: false }
         fields:
-          - { name: titre, label: "Titre de l'onglet", type: string }
-          - { name: description, label: "Description dans Google", type: text }
-      - name: hero
-        label: Grande photo d'ouverture
-        type: object
-        fields:
-          - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique doré." }
-          - { name: slogan, label: "Slogan (sous le titre)", type: string }
-          - { name: images, label: "Photos de fond (elles défilent)", type: image, list: true }
-          - { name: bouton, label: "Texte du bouton", type: string }
-          - { name: image_alt, label: "Description de la photo (pour l'accessibilité)", type: string }
-      - name: manifeste
-        label: Manifeste
-        type: object
-        fields:
-          - { name: texte, label: "Grande phrase", type: text, description: "Un retour à la ligne = un nouveau paragraphe. *mots clés* en italique bordeaux." }
-          - { name: image, label: "Photo à droite", type: image }
-          - { name: image_alt, label: "Description de la photo", type: string }
-          - { name: paragraphe, label: "Paragraphe à droite", type: text }
-          - { name: bouton, label: "Texte du bouton", type: string }
-      - name: chiffre
-        label: Chiffre clé (sous le bandeau des clients)
-        type: object
-        fields:
-          - { name: nombre, label: "Grand chiffre", type: string }
-          - { name: exposant, label: "Exposant du chiffre (ex. : e)", type: string }
-          - { name: etiquette, label: "Petite étiquette au-dessus", type: string }
-          - { name: texte, label: "Phrase", type: text, description: "*mots* en italique bordeaux. Laisser vide pour masquer le bloc." }
-          - { name: source, label: "Source", type: string }
-      - name: portes
-        label: Trois cartes vers les autres pages
-        type: object
-        fields:
-          - { name: titre, label: "Titre de la section", type: string }
-          - name: approche
-            label: Carte « L'approche »
+          - name: instagram
+            label: Instagram
             type: object
             fields:
-              - { name: titre, label: "Titre", type: string }
-              - { name: texte, label: "Texte", type: text }
-              - { name: image, label: "Photo", type: image }
+              - { name: titre, label: "Titre du bloc", type: string, description: "Ex. : Sur Instagram" }
+              - name: publications
+                label: Publications Instagram
+                description: "3 cartes. Glisser pour changer l'ordre."
+                type: object
+                list: { max: 3, collapsible: { collapsed: true, summary: "{index}. {titre}" } }
+                fields:
+                  - { name: image, label: "Image", type: image, description: "Capture carrée de la publication (JPG, PNG ou WEBP)." }
+                  - { name: titre, label: "Titre", type: string, description: "Quelques mots, affichés sous l'image." }
+                  - name: lien
+                    label: Lien vers la publication
+                    type: string
+                    description: "Sur Instagram : « ··· » puis **Copier le lien**, et coller ici."
+                    pattern: { regex: '^https://', message: "Le lien doit commencer par https://" }
+          - name: linkedin
+            label: LinkedIn
+            type: object
+            fields:
+              - { name: titre, label: "Titre du bloc", type: string, description: "Ex. : Sur LinkedIn" }
+              - name: publications
+                label: Publications LinkedIn
+                description: "3 cartes. Supprimer toutes les cartes masque le bloc LinkedIn sur le site."
+                type: object
+                list: { max: 3, collapsible: { collapsed: true, summary: "{index}. {titre}" } }
+                fields:
+                  - { name: image, label: "Image", type: image, description: "Visuel de la publication (JPG, PNG ou WEBP)." }
+                  - { name: titre, label: "Titre", type: string, description: "Quelques mots, affichés sous l'image." }
+                  - name: lien
+                    label: Lien vers la publication
+                    type: string
+                    description: "Sur LinkedIn : « ··· » puis **Copier le lien vers le post**, et coller ici."
+                    pattern: { regex: '^https://', message: "Le lien doit commencer par https://" }
+
+      - name: temoignages
+        label: Témoignages
+        icon: QuoteDown
+        description: "Les avis clients. Avec un seul avis, il est affiché seul ; avec plusieurs, ils défilent automatiquement."
+        type: file
+        path: content/temoignages.yml
+        format: yaml
+        operations: { delete: false }
+        fields:
+          - name: accueil
+            label: Sur la page d'accueil
+            type: object
+            list: { max: 6, collapsible: { collapsed: true, summary: "{auteur}" } }
+            fields:
+              - { name: texte, label: "Citation", type: text, required: true, description: "Sans guillemets : ils sont ajoutés automatiquement." }
+              - { name: auteur, label: "Prénom et nom", type: string, required: true }
+              - { name: role, label: "Fonction et entreprise", type: string, description: "Ex. : Gérant de la société X, partenaire du Nice Volley-Ball" }
           - name: partenaires
-            label: Carte « Les partenaires »
+            label: Sur la page Partenaires
             type: object
+            list: { max: 6, collapsible: { collapsed: true, summary: "{auteur}" } }
             fields:
-              - { name: titre, label: "Titre", type: string }
-              - { name: texte, label: "Texte", type: text }
-              - { name: image, label: "Photo", type: image }
-          - name: chloe
-            label: Carte « Qui suis-je »
-            type: object
-            fields:
-              - { name: titre, label: "Titre", type: string }
-              - { name: texte, label: "Texte", type: text }
-              - { name: image, label: "Photo", type: image }
-      - name: temoignages
-        label: Témoignages
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{auteur}" } }
-        description: "S'il y en a plusieurs, ils défilent automatiquement."
-        fields:
-          - { name: texte, label: "Citation (sans guillemets)", type: text }
-          - { name: auteur, label: "Nom", type: string }
-          - { name: role, label: "Fonction", type: string }
-      - name: cercle
-        label: Cercle « sport »
-        type: object
-        fields:
-          - { name: phrase, label: "Phrase sous le cercle", type: text }
-          - { name: image, label: "Photo dans le « o »", type: image }
-      - name: appel
-        label: Appel final
-        type: object
-        fields:
-          - { name: debut, label: "Début de la phrase", type: string }
-          - { name: mot_entoure, label: "Mot entouré", type: string }
-          - { name: fin, label: "Fin de la phrase", type: string }
-          - { name: bouton, label: "Texte du bouton", type: string }
+              - { name: texte, label: "Citation", type: text, required: true, description: "Sans guillemets : ils sont ajoutés automatiquement." }
+              - { name: auteur, label: "Prénom et nom", type: string, required: true }
+              - { name: role, label: "Fonction et entreprise", type: string }
 
-  # ------------------------------------------------------------------ L'APPROCHE
-  - name: approche
-    label: L'approche
-    type: file
-    path: content/approche.yml
-    format: yaml
-    fields:
-      - name: seo
-        label: Référencement Google
-        type: object
-        fields:
-          - { name: titre, label: "Titre de l'onglet", type: string }
-          - { name: description, label: "Description dans Google", type: text }
-      - name: entete
-        label: Haut de page
-        type: object
-        fields:
-          - { name: etiquette, label: "Étiquette", type: string }
-          - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique bordeaux." }
-          - { name: intro, label: "Introduction", type: text }
-      - name: role
-        label: Mon rôle en quatre temps
-        type: object
-        fields:
-          - { name: titre, label: "Titre de la section", type: string }
-          - name: cartes
-            label: Cartes
-            type: object
-            list: { collapsible: { collapsed: true, summary: "{titre}" } }
-            fields:
-              - { name: titre, label: "Titre", type: string }
-              - { name: texte, label: "Texte", type: text }
-              - { name: image, label: "Photo", type: image }
-      - name: non
-        label: Idées reçues
-        type: object
-        fields:
-          - { name: titre, label: "Titre de la section", type: string }
-          - { name: phrases, label: "Phrases", type: string, list: true, description: "Commencer par « Oui, » pour le mettre en doré." }
-      - name: methode
-        label: La méthode
-        type: object
-        fields:
-          - { name: titre, label: "Titre de la section", type: string }
-          - name: etapes
-            label: Étapes
-            type: object
-            list: { collapsible: { collapsed: true, summary: "{titre}" } }
-            fields:
-              - { name: titre, label: "Titre", type: string }
-              - { name: texte, label: "Texte", type: text }
-      - name: gains
-        label: Ce que vous y gagnez
-        type: object
-        fields:
-          - { name: titre, label: "Titre de la section", type: string }
-          - { name: image, label: "Photo", type: image }
-          - { name: image_alt, label: "Description de la photo", type: string }
-          - { name: bouton, label: "Texte du bouton", type: string }
-          - name: points
-            label: Points
-            type: object
-            list: { collapsible: { collapsed: true, summary: "{titre}" } }
-            fields:
-              - { name: titre, label: "Titre", type: string }
-              - { name: texte, label: "Texte", type: text }
+  # =================================================================== LES PAGES DU SITE
+  - name: pages
+    label: Les pages du site
+    type: group
+    items:
 
-  # ------------------------------------------------------------------ PARTENAIRES
-  - name: partenaires
-    label: Partenaires
-    type: file
-    path: content/partenaires.yml
-    format: yaml
-    fields:
-      - name: seo
-        label: Référencement Google
-        type: object
+      # ------------------------------------------------------------- ACCUEIL
+      - name: accueil
+        label: Accueil
+        icon: Home01
+        description: "Les blocs sont dans l'ordre de la page, de haut en bas. Astuce : `*mot*` met un mot en italique de couleur."
+        type: file
+        path: content/accueil.yml
+        format: yaml
+        operations: { delete: false }
         fields:
-          - { name: titre, label: "Titre de l'onglet", type: string }
-          - { name: description, label: "Description dans Google", type: text }
-      - name: entete
-        label: Haut de page
-        type: object
+          - name: hero
+            label: 1. Grande photo d'ouverture
+            type: object
+            fields:
+              - { name: titre, label: "Grand titre", type: text, required: true, description: "Chaque retour à la ligne = une ligne du titre. `*texte*` = italique doré." }
+              - { name: slogan, label: "Slogan (sous le titre)", type: string }
+              - name: images
+                label: Photos de fond
+                description: "Elles se succèdent toutes les 5 secondes. Photos horizontales et lumineuses, au moins 1 800 px de large. La première s'affiche en premier."
+                type: image
+                list: { min: 1 }
+              - { name: image_alt, label: "Description de la première photo", type: string, description: "Lue par Google et par les personnes malvoyantes." }
+              - { name: bouton, label: "Texte du bouton", type: string }
+          - name: manifeste
+            label: 2. Manifeste
+            type: object
+            fields:
+              - { name: texte, label: "Grande phrase", type: text, description: "Un retour à la ligne = une nouvelle ligne. `*mots*` = italique bordeaux." }
+              - { name: image, label: "Photo", type: image }
+              - { name: image_alt, label: "Description de la photo", type: string }
+              - { name: paragraphe, label: "Paragraphe à côté de la photo", type: text }
+              - { name: bouton, label: "Texte du bouton", type: string }
+          - name: chiffre
+            label: 3. Chiffre clé
+            description: "Carte « Le saviez-vous ? » sous le bandeau des clients. Vider la phrase masque le bloc."
+            type: object
+            fields:
+              - { name: etiquette, label: "Petite étiquette", type: string }
+              - { name: nombre, label: "Grand chiffre", type: string, description: "Ex. : 3" }
+              - { name: exposant, label: "Petit texte en exposant", type: string, description: "Ex. : e (pour 3ᵉ). Laisser vide si inutile." }
+              - { name: texte, label: "Phrase", type: text, description: "`*mots*` = italique bordeaux." }
+              - { name: source, label: "Source", type: string }
+          - name: portes
+            label: 4. Les trois cartes vers les pages
+            type: object
+            fields:
+              - { name: titre, label: "Titre de la section", type: string }
+              - name: approche
+                label: Carte « L'approche »
+                type: object
+                fields:
+                  - { name: titre, label: "Titre", type: string }
+                  - { name: texte, label: "Texte", type: text }
+                  - { name: image, label: "Photo", type: image, description: "Format vertical de préférence." }
+              - name: partenaires
+                label: Carte « Partenaires »
+                type: object
+                fields:
+                  - { name: titre, label: "Titre", type: string }
+                  - { name: texte, label: "Texte", type: text }
+                  - { name: image, label: "Photo", type: image, description: "Format vertical de préférence." }
+              - name: chloe
+                label: Carte « Qui suis-je »
+                type: object
+                fields:
+                  - { name: titre, label: "Titre", type: string }
+                  - { name: texte, label: "Texte", type: text }
+                  - { name: image, label: "Photo", type: image, description: "Format vertical, visage dans le haut de l'image." }
+          - name: cercle
+            label: 5. Cercle « sport » et bande de photos
+            type: object
+            fields:
+              - { name: phrase, label: "Phrase sous le cercle", type: text }
+              - { name: image, label: "Photo dans le « o »", type: image, description: "Photo d'action, sujet bien centré." }
+              - name: galerie
+                label: Bande de photos qui défile
+                description: "Entre 6 et 12 photos de clubs et d'athlètes. Glisser pour changer l'ordre."
+                type: image
+                list: true
+          - name: appel
+            label: 6. Appel final
+            description: "Exemple : « Et si on parlait de votre (projet) ? », le mot du milieu est entouré."
+            type: object
+            fields:
+              - { name: debut, label: "Début de la phrase", type: string }
+              - { name: mot_entoure, label: "Mot entouré", type: string }
+              - { name: fin, label: "Fin de la phrase", type: string }
+              - { name: bouton, label: "Texte du bouton", type: string }
+          - name: seo
+            label: Référencement Google
+            description: "Titre et description affichés dans les résultats Google. À ne changer qu'avec Alexis."
+            type: object
+            fields:
+              - { name: titre, label: "Titre de l'onglet", type: string, description: "60 caractères au plus.", options: { maxlength: 70 } }
+              - { name: description, label: "Description dans Google", type: text, description: "150 caractères environ.", options: { maxlength: 170 } }
+
+      # ------------------------------------------------------------- L'APPROCHE
+      - name: approche
+        label: L'approche
+        icon: Compass01
+        description: "Les blocs sont dans l'ordre de la page, de haut en bas."
+        type: file
+        path: content/approche.yml
+        format: yaml
+        operations: { delete: false }
         fields:
-          - { name: etiquette, label: "Étiquette", type: string }
-          - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique bordeaux." }
-          - { name: intro, label: "Introduction", type: text }
-      - name: liste
-        label: Clients actuels (mosaïque et bandeau de l'accueil)
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{nom}" } }
+          - name: entete
+            label: 1. Haut de page
+            type: object
+            fields:
+              - { name: etiquette, label: "Petite étiquette", type: string, description: "Ex. : 01 — L'approche" }
+              - { name: titre, label: "Grand titre", type: text, description: "Chaque retour à la ligne = une ligne du titre. `*texte*` = italique bordeaux." }
+              - { name: intro, label: "Introduction", type: text }
+          - name: role
+            label: 2. Mon rôle en quatre temps
+            type: object
+            fields:
+              - { name: titre, label: "Titre de la section", type: string }
+              - name: cartes
+                label: Cartes
+                type: object
+                list: { min: 4, max: 4, collapsible: { collapsed: true, summary: "{titre}" } }
+                fields:
+                  - { name: titre, label: "Titre", type: string }
+                  - { name: texte, label: "Texte", type: text }
+                  - { name: image, label: "Photo", type: image }
+          - name: non
+            label: 3. Idées reçues
+            type: object
+            fields:
+              - { name: titre, label: "Titre de la section", type: string }
+              - { name: phrases, label: "Phrases", type: string, list: true, description: "Commencer une phrase par « Oui, » ou « Non, » met ce mot en couleur." }
+          - name: methode
+            label: 4. La méthode
+            type: object
+            fields:
+              - { name: titre, label: "Titre de la section", type: string }
+              - name: etapes
+                label: Étapes
+                description: "7 étapes au plus (une couleur par étape)."
+                type: object
+                list: { max: 7, collapsible: { collapsed: true, summary: "{index}. {titre}" } }
+                fields:
+                  - { name: titre, label: "Titre", type: string }
+                  - { name: texte, label: "Texte", type: text }
+          - name: gains
+            label: 5. Ce que vous y gagnez
+            type: object
+            fields:
+              - { name: titre, label: "Titre de la section", type: string }
+              - name: points
+                label: Points
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{titre}" } }
+                fields:
+                  - { name: titre, label: "Titre", type: string }
+                  - { name: texte, label: "Texte", type: text }
+              - { name: image, label: "Photo", type: image }
+              - { name: image_alt, label: "Description de la photo", type: string }
+              - { name: bouton, label: "Texte du bouton", type: string }
+          - name: seo
+            label: Référencement Google
+            description: "À ne changer qu'avec Alexis."
+            type: object
+            fields:
+              - { name: titre, label: "Titre de l'onglet", type: string, options: { maxlength: 70 } }
+              - { name: description, label: "Description dans Google", type: text, options: { maxlength: 170 } }
+
+      # ------------------------------------------------------------- PARTENAIRES
+      - name: partenaires
+        label: Partenaires
+        icon: UserGroup
+        description: "Les clients actuels apparaissent aussi dans le bandeau qui défile sur l'accueil. Les témoignages se modifient dans **À mettre à jour › Témoignages**."
+        type: file
+        path: content/partenaires.yml
+        format: yaml
+        operations: { delete: false }
         fields:
-          - { name: nom, label: "Nom", type: string, required: true }
-          - { name: sport, label: "Sport et type", type: string, description: "Ex. : Hockey sur glace · Association" }
-          - { name: image, label: "Photo de fond", type: image, description: "Sans photo, la carte est bleu nuit." }
-          - { name: logo, label: "Logo (en bas à droite)", type: image }
-          - { name: lien, label: "Lien au clic (facultatif)", type: string }
-          - { name: grande, label: "Grande carte", type: boolean }
-          - { name: logo_large, label: "Logo horizontal (pastille plus large)", type: boolean }
-      - name: tuile_contact
-        label: Bandeau « Et si c'était votre club ? »
-        type: object
-        fields:
-          - { name: etiquette, label: "Petite ligne", type: string }
-          - { name: titre, label: "Titre", type: string }
-          - { name: texte, label: "Texte", type: text }
-          - { name: bouton, label: "Texte du bouton", type: string }
-      - name: confiance
-        label: Ils m'ont fait confiance
-        type: object
-        fields:
-          - { name: titre, label: "Titre", type: string }
+          - name: entete
+            label: 1. Haut de page
+            type: object
+            fields:
+              - { name: etiquette, label: "Petite étiquette", type: string }
+              - { name: titre, label: "Grand titre", type: text, description: "Chaque retour à la ligne = une ligne du titre. `*texte*` = italique bordeaux." }
+              - { name: intro, label: "Introduction", type: text }
           - name: liste
-            label: Anciens clients
+            label: 2. Clients actuels
+            description: "Une carte par club ou athlète. Glisser pour changer l'ordre de la mosaïque."
             type: object
             list: { collapsible: { collapsed: true, summary: "{nom}" } }
             fields:
-              - { name: nom, label: "Nom", type: string }
-              - { name: sport, label: "Sport", type: string }
-              - { name: logo, label: "Logo", type: image, description: "Sans logo, les initiales s'affichent." }
-      - name: temoignages
-        label: Témoignages
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{auteur}" } }
-        description: "S'il y en a plusieurs, ils défilent automatiquement."
-        fields:
-          - { name: texte, label: "Citation (sans guillemets)", type: text }
-          - { name: auteur, label: "Nom", type: string }
-          - { name: role, label: "Fonction", type: string }
-
-  # ------------------------------------------------------------------ QUI SUIS-JE
-  - name: chloe
-    label: Qui suis-je
-    type: file
-    path: content/chloe.yml
-    format: yaml
-    fields:
-      - name: seo
-        label: Référencement Google
-        type: object
-        fields:
-          - { name: titre, label: "Titre de l'onglet", type: string }
-          - { name: description, label: "Description dans Google", type: text }
-      - name: presentation
-        label: Présentation
-        type: object
-        fields:
-          - { name: etiquette, label: "Étiquette", type: string }
-          - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique bordeaux." }
-          - { name: chapo, label: "Phrase d'accroche", type: text }
-          - { name: portrait, label: "Portrait", type: image, description: "Photo carrée de préférence, visage centré." }
-      - name: reperes
-        label: Repères
-        type: object
-        list: { collapsible: { collapsed: true, summary: "{chiffre}" } }
-        fields:
-          - { name: chiffre, label: "Chiffre ou mot clé", type: string }
-          - { name: texte, label: "Texte", type: string }
-      - name: parcours
-        label: Mon parcours
-        type: object
-        fields:
-          - { name: titre, label: "Titre", type: string }
-          - { name: image, label: "Photo", type: image }
-          - { name: image_alt, label: "Description de la photo", type: string }
-          - name: etapes
-            label: Étapes
+              - { name: nom, label: "Nom", type: string, required: true }
+              - { name: sport, label: "Sport et type", type: string, description: "Ex. : Hockey sur glace · Association" }
+              - { name: image, label: "Photo de fond", type: image, description: "Sans photo, la carte est bleu nuit." }
+              - { name: logo, label: "Logo (pastille en bas à droite)", type: image, description: "PNG sur fond transparent de préférence." }
+              - { name: lien, label: "Lien au clic (facultatif)", type: string, description: "Site ou Instagram du club, en https://", pattern: { regex: '^(https://.*)?$', message: "Le lien doit commencer par https://" } }
+              - { name: grande, label: "Grande carte", type: boolean, description: "Occupe deux cases de la mosaïque." }
+              - { name: logo_large, label: "Logo très horizontal", type: boolean, description: "Élargit la pastille pour un logo tout en longueur." }
+          - name: tuile_contact
+            label: 3. Bandeau « Et si c'était votre club ? »
             type: object
-            list: { collapsible: { collapsed: true, summary: "{repere}" } }
             fields:
-              - { name: repere, label: "Titre de l'étape", type: string }
-              - { name: texte, label: "Texte", type: text }
-          - { name: citation, label: "Citation en bordeaux (*mots* en doré)", type: string }
-      - name: partis
-        label: Mes valeurs
-        type: object
-        fields:
-          - { name: titre, label: "Titre", type: string }
-          - name: liste
-            label: Valeurs
-            type: object
-            list: { collapsible: { collapsed: true, summary: "{titre}" } }
-            fields:
+              - { name: etiquette, label: "Petite ligne", type: string }
               - { name: titre, label: "Titre", type: string }
               - { name: texte, label: "Texte", type: text }
-      - name: semaine
-        label: Une semaine chez Athèleia
-        type: object
-        fields:
-          - { name: titre, label: "Titre", type: string }
-          - { name: intro, label: "Petite phrase", type: string }
-          - name: cartes
-            label: Cartes
+              - { name: bouton, label: "Texte du bouton", type: string }
+          - name: confiance
+            label: 4. Ils m'ont fait confiance
             type: object
-            list: { collapsible: { collapsed: true, summary: "{titre}" } }
             fields:
+              - { name: titre, label: "Titre", type: string }
+              - name: liste
+                label: Anciens clients
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{nom}" } }
+                fields:
+                  - { name: nom, label: "Nom", type: string, required: true }
+                  - { name: sport, label: "Sport", type: string }
+                  - { name: logo, label: "Logo", type: image, description: "Sans logo, les initiales s'affichent." }
+          - name: seo
+            label: Référencement Google
+            description: "À ne changer qu'avec Alexis."
+            type: object
+            fields:
+              - { name: titre, label: "Titre de l'onglet", type: string, options: { maxlength: 70 } }
+              - { name: description, label: "Description dans Google", type: text, options: { maxlength: 170 } }
+
+      # ------------------------------------------------------------- QUI SUIS-JE
+      - name: chloe
+        label: Qui suis-je
+        icon: UserCircle
+        description: "Les publications Instagram et LinkedIn se modifient dans **À mettre à jour › Publications du mois**."
+        type: file
+        path: content/chloe.yml
+        format: yaml
+        operations: { delete: false }
+        fields:
+          - name: presentation
+            label: 1. Présentation
+            type: object
+            fields:
+              - { name: etiquette, label: "Petite étiquette", type: string }
+              - { name: titre, label: "Grand titre", type: text, description: "Chaque retour à la ligne = une ligne du titre. `*texte*` = italique bordeaux." }
+              - { name: chapo, label: "Phrase d'accroche", type: text }
+              - { name: portrait, label: "Portrait", type: image, description: "Photo verticale, visage dans le haut de l'image." }
+          - name: reperes
+            label: 2. Repères
+            type: object
+            list: { max: 3, collapsible: { collapsed: true, summary: "{chiffre}" } }
+            fields:
+              - { name: chiffre, label: "Mot clé", type: string, description: "Ex. : Formation" }
+              - { name: texte, label: "Texte", type: string }
+          - name: parcours
+            label: 3. Mon parcours
+            type: object
+            fields:
+              - { name: titre, label: "Titre", type: string }
+              - name: etapes
+                label: Étapes
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{repere}" } }
+                fields:
+                  - { name: repere, label: "Titre de l'étape", type: string }
+                  - { name: texte, label: "Texte", type: text }
+              - { name: citation, label: "Citation finale", type: string, description: "`*mots*` = italique doré." }
               - { name: image, label: "Photo", type: image }
-              - { name: titre, label: "Titre", type: string }
-              - { name: texte, label: "Texte", type: text }
-      - name: instagram
-        label: Instagram
-        type: object
-        fields:
-          - { name: titre, label: "Titre", type: string }
-          - name: publications
-            label: Publications (les 3 meilleures du mois)
+              - { name: image_alt, label: "Description de la photo", type: string }
+          - name: partis
+            label: 4. Mes valeurs
             type: object
-            list: { collapsible: { collapsed: true, summary: "{titre}" } }
             fields:
-              - { name: image, label: "Image", type: image }
               - { name: titre, label: "Titre", type: string }
-              - { name: lien, label: "Lien vers la publication", type: string }
-      - name: linkedin
-        label: LinkedIn
-        type: object
-        fields:
-          - { name: titre, label: "Titre", type: string }
-          - name: publications
-            label: Publications (les 3 meilleures du mois, bloc masqué si vide)
+              - name: liste
+                label: Valeurs
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{titre}" } }
+                fields:
+                  - { name: titre, label: "Titre", type: string }
+                  - { name: texte, label: "Texte", type: text }
+          - name: semaine
+            label: 5. Une semaine chez Athèleia
             type: object
-            list: { collapsible: { collapsed: true, summary: "{titre}" } }
             fields:
-              - { name: image, label: "Image", type: image }
               - { name: titre, label: "Titre", type: string }
-              - { name: lien, label: "Lien vers la publication", type: string }
-      - name: equipe
-        label: Derrière Athèleia
-        type: object
-        fields:
-          - { name: titre, label: "Titre", type: string }
-          - name: liste
-            label: Personnes
+              - { name: intro, label: "Petite phrase", type: string }
+              - name: cartes
+                label: Cartes
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{titre}" } }
+                fields:
+                  - { name: titre, label: "Titre", type: string }
+                  - { name: texte, label: "Texte", type: text }
+                  - { name: image, label: "Photo", type: image }
+          - name: equipe
+            label: 6. Derrière Athèleia
             type: object
-            list: { collapsible: { collapsed: true, summary: "{nom}" } }
             fields:
-              - { name: nom, label: "Nom", type: string }
-              - { name: role, label: "Rôle", type: string }
-              - { name: structure, label: "Structure", type: string }
-              - { name: lien, label: "Lien (facultatif)", type: string }
+              - { name: titre, label: "Titre", type: string }
+              - name: liste
+                label: Personnes
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{nom}" } }
+                fields:
+                  - { name: nom, label: "Nom", type: string }
+                  - { name: role, label: "Rôle", type: string }
+                  - { name: structure, label: "Structure", type: string }
+                  - { name: lien, label: "Lien (facultatif)", type: string, pattern: { regex: '^(https://.*)?$', message: "Le lien doit commencer par https://" } }
+          - name: seo
+            label: Référencement Google
+            description: "À ne changer qu'avec Alexis."
+            type: object
+            fields:
+              - { name: titre, label: "Titre de l'onglet", type: string, options: { maxlength: 70 } }
+              - { name: description, label: "Description dans Google", type: text, options: { maxlength: 170 } }
 
-  # ------------------------------------------------------------------ CONTACT
-  - name: contact
-    label: Contact
-    type: file
-    path: content/contact.yml
-    format: yaml
-    fields:
-      - name: seo
-        label: Référencement Google
-        type: object
+      # ------------------------------------------------------------- CONTACT
+      - name: contact
+        label: Contact
+        icon: Mail01
+        description: "Les messages du formulaire arrivent sur l'adresse e-mail d'Athèleia."
+        type: file
+        path: content/contact.yml
+        format: yaml
+        operations: { delete: false }
         fields:
-          - { name: titre, label: "Titre de l'onglet", type: string }
-          - { name: description, label: "Description dans Google", type: text }
-      - name: entete
-        label: Haut de page
-        type: object
-        fields:
-          - { name: etiquette, label: "Étiquette", type: string }
-          - { name: titre, label: "Grand titre", type: text, description: "Une ligne par retour à la ligne. *mots* en italique bordeaux." }
-      - { name: intro, label: "Introduction", type: text }
-      - { name: message_accueil, label: "Message d'accueil du formulaire", type: text }
-      - { name: types_projet, label: "Types de projet proposés", type: string, list: true }
+          - name: entete
+            label: 1. Haut de page
+            type: object
+            fields:
+              - { name: etiquette, label: "Petite étiquette", type: string }
+              - { name: titre, label: "Grand titre", type: text, description: "Chaque retour à la ligne = une ligne du titre. `*texte*` = italique bordeaux." }
+          - { name: intro, label: "2. Introduction", type: text }
+          - { name: message_accueil, label: "3. Message d'accueil du formulaire", type: text }
+          - { name: types_projet, label: "4. Choix « Votre projet » du formulaire", type: string, list: true }
+          - name: seo
+            label: Référencement Google
+            description: "À ne changer qu'avec Alexis."
+            type: object
+            fields:
+              - { name: titre, label: "Titre de l'onglet", type: string, options: { maxlength: 70 } }
+              - { name: description, label: "Description dans Google", type: text, options: { maxlength: 170 } }
 
-  # ------------------------------------------------------------------ COORDONNÉES
-  - name: site
-    label: Coordonnées (tout le site)
-    type: file
-    path: content/site.yml
-    format: yaml
-    fields:
-      - { name: courriel, label: "Adresse e-mail", type: string }
-      - { name: linkedin, label: "Lien LinkedIn", type: string }
-      - { name: linkedin_nom, label: "Nom affiché pour LinkedIn", type: string }
-      - { name: instagram, label: "Lien Instagram", type: string }
-      - { name: instagram_nom, label: "Nom affiché pour Instagram", type: string }
-      - { name: secteur, label: "Secteur géographique", type: string }
-      - { name: formspree, label: "Identifiant Formspree du formulaire", type: string, description: "Les caractères après formspree.io/f/ (ex. : xyzabcd). Laisser vide tant que le formulaire n'est pas relié." }
+  # =================================================================== RÉGLAGES
+  - name: reglages
+    label: Réglages
+    type: group
+    items:
 
-  # ------------------------------------------------------------------ MENTIONS LÉGALES
-  - name: mentions
-    label: Mentions légales
-    type: file
-    path: content/mentions-legales.yml
-    format: yaml
-    fields:
-      - { name: editrice, label: "Éditrice", type: string }
-      - { name: siret, label: "SIRET", type: string }
-      - { name: adresse, label: "Adresse", type: text }
-      - { name: directrice, label: "Directrice de la publication", type: string }
-      - { name: hebergement, label: "Hébergeur", type: text }
-      - { name: donnees, label: "Données personnelles (paragraphes)", type: text, list: true }
-      - { name: credits, label: "Crédits", type: text }
-      - name: seo
-        label: Référencement Google
-        type: object
+      - name: site
+        label: Coordonnées
+        icon: ContactBook
+        description: "Utilisées dans le pied de page, la page Contact et Qui suis-je."
+        type: file
+        path: content/site.yml
+        format: yaml
+        operations: { delete: false }
         fields:
-          - { name: titre, label: "Titre de l'onglet", type: string }
-          - { name: description, label: "Description dans Google", type: text }
+          - { name: courriel, label: "Adresse e-mail affichée", type: string, description: "Ne change pas l'adresse qui reçoit les messages du formulaire (réglée chez Formspree)." }
+          - { name: linkedin, label: "Lien LinkedIn", type: string, pattern: { regex: '^https://', message: "Le lien doit commencer par https://" } }
+          - { name: linkedin_nom, label: "Nom affiché pour LinkedIn", type: string }
+          - { name: instagram, label: "Lien Instagram", type: string, pattern: { regex: '^https://', message: "Le lien doit commencer par https://" } }
+          - { name: instagram_nom, label: "Nom affiché pour Instagram", type: string }
+          - { name: formspree, label: "Identifiant du formulaire (technique)", type: string, readonly: true, description: "Réglage technique, à modifier uniquement par Alexis." }
+
+      - name: mentions
+        label: Mentions légales
+        icon: JusticeScale01
+        type: file
+        path: content/mentions-legales.yml
+        format: yaml
+        operations: { delete: false }
+        fields:
+          - { name: editrice, label: "Éditrice", type: string }
+          - { name: siret, label: "SIRET", type: string }
+          - { name: adresse, label: "Adresse", type: text }
+          - { name: directrice, label: "Directrice de la publication", type: string }
+          - { name: hebergement, label: "Hébergeur", type: text }
+          - { name: donnees, label: "Données personnelles (un paragraphe par élément)", type: text, list: true }
+          - { name: credits, label: "Crédits", type: text }
+          - name: seo
+            label: Référencement Google
+            type: object
+            fields:
+              - { name: titre, label: "Titre de l'onglet", type: string }
+              - { name: description, label: "Description dans Google", type: text }

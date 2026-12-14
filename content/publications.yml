@@ -1,0 +1,24 @@
+instagram:
+  titre: Sur Instagram
+  publications:
+  - image: assets/img/ig09-breakdance-cercle.webp
+    titre: Bienvenue dans le cercle !
+    lien: https://www.instagram.com/atheleia.sponsoring/p/DgX5BiKiLJu/
+  - image: assets/img/ig10-soiree-partenaires.webp
+    titre: 'Soirée partenaires : mode d''emploi'
+    lien: https://www.instagram.com/atheleia.sponsoring/p/DgPhcJkCKGN/
+  - image: assets/img/ig12-sponsoring-hors-match.webp
+    titre: Le sponsoring sportif, hors match !
+    lien: https://www.instagram.com/atheleia.sponsoring/p/Df67EdPiANs/
+linkedin:
+  titre: Sur LinkedIn
+  publications:
+  - image: assets/img/ig09-breakdance-cercle.webp
+    titre: 'Le breaking aux JO : une opportunité pour les sponsors'
+    lien: https://www.linkedin.com/in/chlo%C3%A9-brian%C3%A7on-9589a8151/recent-activity/all/
+  - image: assets/img/ig10-soiree-partenaires.webp
+    titre: La soirée partenaires, un vrai levier
+    lien: https://www.linkedin.com/in/chlo%C3%A9-brian%C3%A7on-9589a8151/recent-activity/all/
+  - image: assets/img/li03-sponsoring-sur-mesure.webp
+    titre: Votre sponsoring sur-mesure
+    lien: https://www.linkedin.com/in/chlo%C3%A9-brian%C3%A7on-9589a8151/recent-activity/all/

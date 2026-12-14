@@ -30,13 +30,19 @@ Les animations sont coupées si le visiteur a activé « réduire les animations
 
 ### Les textes et les photos (pour Chloé)
 
-Tout se fait sur **https://app.pagescms.org** : choisir le dépôt `atheleia`, puis une page dans le menu (Accueil, L'approche, Partenaires…), modifier les champs et cliquer sur **Save**. Le site se met à jour tout seul en une à deux minutes.
+Tout se fait sur **https://app.pagescms.org**, rangé en trois parties dans la barre de gauche :
+
+- **À mettre à jour** : les publications Instagram et LinkedIn du mois, les témoignages ;
+- **Les pages du site** : une entrée par page, blocs numérotés dans l'ordre de la page ;
+- **Réglages** : coordonnées, mentions légales.
+
+Modifier les champs puis cliquer sur **Save** : le site se met à jour tout seul en une à deux minutes.
 
 - `*mot*` met un mot en italique bordeaux dans les titres ;
 - dans les grands titres, chaque retour à la ligne crée une nouvelle ligne ;
-- dans la grande phrase de l'accueil, `[photo]` place une petite photo dans le texte.
+- photos acceptées : JPG, PNG ou WEBP (15 Mo au plus), renommées automatiquement.
 
-Les textes sont stockés dans `content/*.yml`, et la configuration de l'interface dans `.pages.yml`.
+Les textes sont stockés dans `content/*.yml` (dont `publications.yml` et `temoignages.yml`, injectés dans les pages par `build.py`), et la configuration de l'interface dans `.pages.yml`. Celle-ci garde `settings.content.merge: true` : un champ non décrit n'est jamais effacé à l'enregistrement.
 
 ### La mise en page (pour Alexis)
 
@@ -48,8 +54,8 @@ Les textes sont stockés dans `content/*.yml`, et la configuration de l'interfac
 
 ## Avant la mise en ligne définitive
 
-1. **Formulaire** : créer un compte gratuit sur formspree.io, puis renseigner l'identifiant dans Pages CMS (Coordonnées → Identifiant Formspree).
-2. **Mentions légales** : ajouter le SIRET et l'adresse (Pages CMS → Mentions légales).
+1. **Formulaire** : chez Formspree, faire arriver les messages sur atheleia.sponsoring@gmail.com et tester un envoi.
+2. **Ouverture** : ajouter `ouvert: true` dans `content/site.yml` (retire le `noindex`), puis basculer le domaine depuis `atheleia-bientot`.
 3. **Accords** : faire valider l'usage des logos par les clubs et athlètes, et la citation par Thierry Privat.
 
 ## Nom de domaine

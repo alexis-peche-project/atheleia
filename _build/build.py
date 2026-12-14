@@ -117,8 +117,14 @@ def construire(sortie):
                        FLECHE=Markup('<svg aria-hidden="true"><use href="#fleche"/></svg>'))
     site = charger("site")
     partenaires_noms = [p.get("nom", "") for p in (charger("partenaires").get("liste") or []) if p.get("nom")]
+    # Contenus mis à jour souvent, rangés à part dans Pages CMS (« À mettre à jour »)
+    temoignages = charger("temoignages")
+    en_plus = {"accueil": {"temoignages": temoignages.get("accueil")},
+               "partenaires": {"temoignages": temoignages.get("partenaires")},
+               "chloe": charger("publications")}
     for fichier, nom, suivante, classe in PAGES:
         c = charger(nom)
+        c.update(en_plus.get(nom, {}))
         page = env.get_template(fichier).render(c=c, site=site, page=fichier, suivante=suivante, classe=classe,
                                                 seo=c.get("seo", {}), partenaires_noms=partenaires_noms)
         page = re.sub(r'<a (?![^>]*target=)([^>]*href="https?://[^"]+")', r'<a target="_blank" rel="noopener" \1', page)
