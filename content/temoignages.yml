@@ -1,8 +1,17 @@
 accueil:
-- texte: Je recommande sincèrement Athèleia à toute entreprise qui souhaite s'engager dans le sponsoring sportif local de manière simple, humaine et bien accompagnée.
-  auteur: Thierry Privat
-  role: Agent général AXA Prévoyance & Patrimoine, partenaire du Nice Volley-Ball
+  - texte: >-
+      Je recommande sincèrement Athèleia à toute entreprise qui souhaite
+      s'engager dans le sponsoring sportif local de manière simple, humaine et
+      bien accompagnée.
+    auteur: Thierry Privat
+    role: Agent général AXA Prévoyance & Patrimoine, partenaire du Nice Volley-Ball
+  - texte: Avis de TEST ajouté depuis le back-office, avec un *mot en italique*.
+    auteur: Client Test
+    role: Gérant, partenaire test
 partenaires:
-- texte: 'M''associer au Nice Volley-Ball via Chloé était une évidence : le sport collectif porte des valeurs d''engagement, de solidarité et de dépassement de soi qui font écho à mon métier.'
-  auteur: Thierry Privat
-  role: Agent général AXA Prévoyance & Patrimoine, La Gaude
+  - texte: >-
+      M'associer au Nice Volley-Ball via Chloé était une évidence : le sport
+      collectif porte des valeurs d'engagement, de solidarité et de dépassement
+      de soi qui font écho à mon métier.
+    auteur: Thierry Privat
+    role: Agent général AXA Prévoyance & Patrimoine, La Gaude
