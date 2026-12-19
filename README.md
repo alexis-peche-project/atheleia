@@ -50,7 +50,7 @@ Les textes sont stockés dans `content/*.yml` (dont `publications.yml` et `temoi
 - style : `assets/style.css`, interactions : `assets/main.js` ;
 - `python3 _build/build.py` régénère les pages `.html` à la racine pour un aperçu local (dépendances : `pip install jinja2 pyyaml pillow`).
 
-À chaque modification poussée sur `main`, l'automatisation `.github/workflows/deploy.yml` reconstruit le site dans `_site/` (en réduisant les photos de plus de 2400 px) et le publie sur GitHub Pages. Dans les réglages du dépôt, *Settings → Pages → Source* doit être sur **GitHub Actions**.
+À chaque modification poussée sur `main`, l'automatisation `.github/workflows/deploy.yml` reconstruit le site dans `_site/` (en réduisant les photos de plus de 1920 px) et le publie sur GitHub Pages. Dans les réglages du dépôt, *Settings → Pages → Source* doit être sur **GitHub Actions**.
 
 ## Avant la mise en ligne définitive
 

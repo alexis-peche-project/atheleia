@@ -5,7 +5,7 @@
 <section class="hero">
   {% set images = h.images or [h.image] %}
   <div class="hero-diapos">
-    {% for im in images %}{{ img(im, h.image_alt if loop.first else "", "hero-fond" ~ (" actif" if loop.first else ""), not loop.first, 'fetchpriority="high"' if loop.first else "") }}{% endfor %}
+    {% for im in images %}{% if loop.first %}{{ img(im, h.image_alt, "hero-fond actif", False, 'fetchpriority="high"') }}{% else %}{{ img(im, "", "hero-fond", False, "", True) }}{% endif %}{% endfor %}
   </div>
   <div class="hero-voile"></div>
   <div class="hero-centre">
@@ -31,7 +31,7 @@
 
 <!-- BANDEAU DES PARTENAIRES (noms repris de la page Partenaires) -->
 {% set noms = partenaires_noms %}
-<div class="defilant" aria-label="Partenaires : {{ noms | join(', ') }}">
+<div class="defilant" role="region" aria-label="Partenaires : {{ noms | join(', ') }}">
   <div class="defilant-piste" aria-hidden="true">
     {% for n in noms %}<span>{{ n }}</span>{% endfor %}
 

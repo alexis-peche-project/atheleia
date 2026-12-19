@@ -157,7 +157,9 @@ document.querySelectorAll('.defile-avis').forEach(function (bloc) {
   var fonds = document.querySelectorAll('.hero-diapos .hero-fond');
   if (fonds.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var i = 0;
-  fonds.forEach(function (f) { f.loading = 'eager'; });
+  /* les photos suivantes se chargent une fois la page affichée, sans retarder la première */
+  function charger() { fonds.forEach(function (f) { if (f.dataset.src) f.src = f.dataset.src; }); }
+  if (document.readyState === 'complete') charger(); else addEventListener('load', charger);
   setInterval(function () {
     fonds[i].classList.remove('actif');
     i = (i + 1) % fonds.length;

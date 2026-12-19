@@ -29,7 +29,7 @@ PAGES = [
     ("mentions-legales.html", "mentions-legales", ("index.html", "Retour à l'accueil"), ""),
 ]
 
-LARGEUR_MAX = 2400  # les photos déposées plus grandes sont réduites à la construction
+LARGEUR_MAX = 1920  # les photos déposées plus grandes sont réduites à la construction
 
 
 def charger(nom):
@@ -76,12 +76,13 @@ def taille(p):
     return _tailles[p]
 
 
-def img(p, alt="", classe="", paresseux=True, attrs=""):
+def img(p, alt="", classe="", paresseux=True, attrs="", differe=False):
+    """differe=True : l'image n'est chargée qu'après l'affichage de la page (diaporama)."""
     p = chemin_img(p)
     if not p:
         return Markup("")
     w, h = taille(p)
-    a = [f'src="{html.escape(p)}"', f'alt="{html.escape(alt or "")}"']
+    a = [f'{"data-src" if differe else "src"}="{html.escape(p)}"', f'alt="{html.escape(alt or "")}"']
     if classe:
         a.append(f'class="{classe}"')
     if paresseux:
@@ -153,7 +154,7 @@ def copier_assets(sortie):
                 continue
             im = im.convert("RGBA" if p.suffix.lower() == ".png" else "RGB")
             im = im.resize((LARGEUR_MAX, round(im.height * LARGEUR_MAX / im.width)), Image.LANCZOS)
-            im.save(p, quality=85)
+            im.save(p, quality=80)
             print("photo réduite", p.name)
 
 
